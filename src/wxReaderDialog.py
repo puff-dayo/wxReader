@@ -851,8 +851,8 @@ class AboutDialog(wx.Dialog):
             tech_sizer.Add(l2, 0, wx.ALIGN_LEFT | wx.ALIGN_CENTER_VERTICAL)
             tech_sizer.Add(l3, 0, wx.ALIGN_LEFT | wx.ALIGN_CENTER_VERTICAL)
 
-        _add_tech_row("GUI kit:", "wxPython 4.3-alpha", "wxWindows")
-        _add_tech_row("PDF engine:", "PyMuPDF 1.23.8", "AGPL")
+        _add_tech_row("GUI kit:", "wxPython 4.4", "wxWindows")
+        _add_tech_row("PDF engine:", "PyMuPDF 2.0", "AGPL")
         _add_tech_row("Post process:", "OpenGL (PyOpenGL)", "BSD")
         _add_tech_row("Image:", "pyvips (libvips)", "LGPL")
         _add_tech_row("Runtime:", "Python 3.12.9", "PSFL")
