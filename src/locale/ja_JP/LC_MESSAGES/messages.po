@@ -7,734 +7,811 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-13 17:09+0800\n"
-"PO-Revision-Date: 2026-08-12 02:26+0800\n"
+"POT-Creation-Date: 2026-12-31 17:05+0800\n"
+"PO-Revision-Date: 2026-12-31 17:15+0800\n"
 "Last-Translator: setsuna-dayo <no@email.hehe>\n"
-"Language: ja\n"
 "Language-Team: info\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Virtaal 0.7.1\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: wxReader.py:427
+#: wxReader.py:443
 msgid "Search Outline"
 msgstr "アウトラインを検索"
 
-#: wxReader.py:437
+#: wxReader.py:453
 msgid "Outline"
 msgstr "目次"
 
-#: wxReader.py:446
+#: wxReader.py:462
 msgid "Dir Up"
 msgstr "上へ"
 
-#: wxReader.py:449
+#: wxReader.py:465
 msgid "Locate"
 msgstr "場所"
 
-#: wxReader.py:452 wxReader.py:483
+#: wxReader.py:468 wxReader.py:499
 msgid "Gallery"
 msgstr "一覧"
 
-#: wxReader.py:472
+#: wxReader.py:488
 msgid "File Browser"
 msgstr "ブラウザー"
 
-#: wxReader.py:481 wxReaderLibrary.py:486
+#: wxReader.py:497 wxReaderLibrary.py:486
 msgid "Refresh"
 msgstr "更新"
 
-#: wxReader.py:488
+#: wxReader.py:504
 msgid "Newest"
 msgstr "新しい順"
 
-#: wxReader.py:489
+#: wxReader.py:505
 msgid "Oldest"
 msgstr "古い順"
 
-#: wxReader.py:539
+#: wxReader.py:555
 msgid "Clear search"
 msgstr "クリア"
 
-#: wxReader.py:540
+#: wxReader.py:556
 msgid "Open a random book"
 msgstr "ランダムな本を開く"
 
-#: wxReader.py:562
+#: wxReader.py:578
 msgid "Folder List"
 msgstr "フォルダー一覧"
 
-#: wxReader.py:724
+#: wxReader.py:743
 msgid "Blank Tab"
 msgstr "空白タブ"
 
-#: wxReader.py:804
+#: wxReader.py:860
 msgid "&Open..."
 msgstr "開く(&O)..."
 
-#: wxReader.py:805
+#: wxReader.py:861
 msgid "&Close"
 msgstr "閉じる(&C)"
 
-#: wxReader.py:810
+#: wxReader.py:866
 msgid "&Gallery Mode"
 msgstr "ギャラリーモード(&G)"
 
-#: wxReader.py:815
+#: wxReader.py:871
 msgid "Recent Files..."
 msgstr "最近使ったファイル…"
 
-#: wxReader.py:818
+#: wxReader.py:874
 msgid "Reopen Last Files"
 msgstr "最後のファイルを再開"
 
-#: wxReader.py:823
+#: wxReader.py:879
 msgid "Edit pswd.txt"
 msgstr "pswd.txt を編集"
 
-#: wxReader.py:828
+#: wxReader.py:884
 msgid "Dark Mode"
 msgstr "ダークモード"
 
-#: wxReader.py:832
+#: wxReader.py:888
 msgid "Preferences"
 msgstr "設定"
 
-#: wxReader.py:845
+#: wxReader.py:899
 msgid "Languages..."
 msgstr "言語…"
 
-#: wxReader.py:848
+#: wxReader.py:902
 msgid "E&xit"
 msgstr "終了(&X)"
 
-#: wxReader.py:850
+#: wxReader.py:904
 msgid "&File"
 msgstr "ファイル(&F)"
 
-#: wxReader.py:856
+#: wxReader.py:910
 msgid "EPUB Comic Mode"
 msgstr "EPUB コミックモード"
 
-#: wxReader.py:861
+#: wxReader.py:915
 msgid "Show &Sidebar"
 msgstr "サイドバーを表示(&S)"
 
-#: wxReader.py:865
+#: wxReader.py:919
 msgid "Switch Sidebar Tab"
 msgstr "サイドバーのタブを切り替え"
 
-#: wxReader.py:868
+#: wxReader.py:922
 msgid "Show &Tab-bar"
 msgstr "タブバーを表示(&T)"
 
-#: wxReader.py:871
+#: wxReader.py:925
 msgid "Multi-tab Mode"
 msgstr "マルチタブモード"
 
-#: wxReader.py:874
+#: wxReader.py:928
 msgid "Split Top Bar Tabs"
 msgstr "トップバーのタブを分割"
 
-#: wxReader.py:881
+#: wxReader.py:935
 msgid "Single Page View"
 msgstr "単一ページ表示"
 
-#: wxReader.py:882
+#: wxReader.py:936
 msgid "Two Page View"
 msgstr "見開き表示"
 
-#: wxReader.py:883
+#: wxReader.py:937
 msgid "Flow Mode"
 msgstr "連続ページモード"
 
-#: wxReader.py:887
+#: wxReader.py:941
 msgid "Add Blank Page at Start"
 msgstr "先頭に空白ページを追加"
 
-#: wxReader.py:893
+#: wxReader.py:947
 msgid "Left-to-Right"
 msgstr "左から右"
 
-#: wxReader.py:894
+#: wxReader.py:948
 msgid "Right-to-Left"
 msgstr "右から左"
 
-#: wxReader.py:896
+#: wxReader.py:950
 msgid "Page &Direction"
 msgstr "ページ方向(&D)"
 
-#: wxReader.py:906
+#: wxReader.py:960
 msgid "Zoom &In"
 msgstr "拡大(&I)"
 
-#: wxReader.py:907
+#: wxReader.py:961
 msgid "Zoom &Out"
 msgstr "縮小(&O)"
 
-#: wxReader.py:910
+#: wxReader.py:964
 msgid "Fit &Width"
 msgstr "幅に合わせる(&W)"
 
-#: wxReader.py:911
+#: wxReader.py:965
 msgid "Fit &Page"
 msgstr "ページに合わせる(&P)"
 
-#: wxReader.py:912
+#: wxReader.py:966
 msgid "Manual Zoom"
 msgstr "手動ズーム"
 
-#: wxReader.py:916
+#: wxReader.py:970
 msgid "Scroll Lock"
 msgstr "スクロールロック"
 
-#: wxReader.py:920 wxReader.py:2271
+#: wxReader.py:974 wxReader.py:2428
 msgid "Set Margin and Gap"
 msgstr "余白と間隔を設定"
 
-#: wxReader.py:924
+#: wxReader.py:978
 msgid "Background Color…"
 msgstr "背景色…"
 
-#: wxReader.py:929
+#: wxReader.py:983
 msgid "Larger Font"
 msgstr "フォントを大きく"
 
-#: wxReader.py:930
+#: wxReader.py:984
 msgid "Smaller Font"
 msgstr "フォントを小さく"
 
-#: wxReader.py:934
+#: wxReader.py:988
 msgid "Full &Screen"
 msgstr "全画面表示(&S)"
 
-#: wxReader.py:944
+#: wxReader.py:998
 msgid "Bilinear"
 msgstr "バイリニア"
 
-#: wxReader.py:945
+#: wxReader.py:999
 msgid "Lanczos"
 msgstr "ランチョス"
 
-#: wxReader.py:946
+#: wxReader.py:1000
 msgid "DeMoiré"
 msgstr "モアレ除去"
 
-#: wxReader.py:948
+#: wxReader.py:1002
 msgid "Render Quality"
 msgstr "レンダリング品質"
 
-#: wxReader.py:958
+#: wxReader.py:1012
 msgid "Potato"
 msgstr "ポテト"
 
-#: wxReader.py:959
+#: wxReader.py:1013
 msgid "Low"
 msgstr "低"
 
-#: wxReader.py:960
+#: wxReader.py:1014
 msgid "Balanced"
 msgstr "バランス"
 
-#: wxReader.py:961
+#: wxReader.py:1015
 msgid "Default"
 msgstr "デフォルト"
 
-#: wxReader.py:962
+#: wxReader.py:1016
 msgid "Performance"
 msgstr "パフォーマンス"
 
-#: wxReader.py:964
+#: wxReader.py:1018
 msgid "Memory Usage"
 msgstr "メモリ使用量"
 
-#: wxReader.py:966
+#: wxReader.py:1020
 msgid "&View"
 msgstr "表示(&V)"
 
-#: wxReader.py:975
+#: wxReader.py:1029
 msgid "Previous Page"
 msgstr "前のページ"
 
-#: wxReader.py:976
+#: wxReader.py:1030
 msgid "Next Page"
 msgstr "次のページ"
 
-#: wxReader.py:977
+#: wxReader.py:1031
 msgid "&Go to Page..."
 msgstr "ページへ移動(&G)..."
 
-#: wxReader.py:982
+#: wxReader.py:1036
 msgid "External Control"
 msgstr "外部制御"
 
-#: wxReader.py:988
+#: wxReader.py:1042
 msgid "&Find..."
 msgstr "検索(&F)..."
 
-#: wxReader.py:991
+#: wxReader.py:1045
 msgid "Show TOC Dialog..."
 msgstr "目次を表示..."
 
-#: wxReader.py:993
+#: wxReader.py:1047
 msgid "&Navigate"
 msgstr "ナビゲーション(&N)"
 
-#: wxReader.py:999
+#: wxReader.py:1053
 msgid "Extract Page Text"
 msgstr "ページのテキストを抽出"
 
-#: wxReader.py:1002
+#: wxReader.py:1056
 msgid "Extract Page Images"
 msgstr "ページの画像を抽出"
 
-#: wxReader.py:1007
+#: wxReader.py:1061
 msgid "Shader Settings..."
 msgstr "シェーダー設定…"
 
-#: wxReader.py:1012
+#: wxReader.py:1066
 msgid "None / Turn Off"
 msgstr "なし / オフ"
 
-#: wxReader.py:1057
+#: wxReader.py:1111
 msgid "Use Effect Group..."
 msgstr "エフェクトグループ..."
 
-#: wxReader.py:1059
+#: wxReader.py:1113
 msgid "&Process"
 msgstr "処理(&P)"
 
-#: wxReader.py:1063
-msgid "&About"
-msgstr "このソフトについて(&A)"
-
-#: wxReader.py:1064
-msgid "&Info"
-msgstr "情報(&I)"
-
-#: wxReader.py:1067
-msgid "Check for Updates..."
-msgstr "更新を確認…"
-
-#: wxReader.py:1072
-msgid "&Help Topics"
-msgstr "ヘルプ トピック(&H)"
-
-#: wxReader.py:1603
-msgid "Need at least 2 tabs to split."
-msgstr "分割するには少なくとも2つのタブが必要です。"
-
-#: wxReader.py:2112 wxReaderDialog.py:489
-msgid "Page"
-msgstr "ページ"
-
-#: wxReader.py:2117
-msgid "<No text found on visible pages.>"
-msgstr "<表示中のページにテキストが見つかりません。>"
-
-#: wxReader.py:2126
-msgid "Failed to extract text:"
-msgstr "テキストの抽出に失敗しました:"
-
-#: wxReader.py:2158
-msgid "Error extracting images:"
-msgstr "画像の抽出エラー:"
-
-#: wxReader.py:2165
-msgid "No images found on the visible page(s)."
-msgstr "表示中のページに画像が見つかりません。"
-
-#: wxReader.py:2218
-msgid "Enter page number"
-msgstr "ページ番号を入力"
-
-#: wxReader.py:2228
-msgid "Page number out of range."
-msgstr "ページ番号が範囲外です。"
-
-#: wxReader.py:2230
-msgid "Invalid number."
-msgstr "無効な番号です。"
-
-#: wxReader.py:2284
-msgid "Numbers must be between 0 and 999."
-msgstr "数値は 0〜999 の間で入力してください。"
-
-#: wxReader.py:2286
-msgid "Please enter integers only."
-msgstr "整数のみ入力してください。"
-
-#: wxReader.py:2448 wxReader.py:2593
-msgid "Restart is required."
-msgstr "再起動が必要です。"
-
-#: wxReaderDialog.py:24
-msgid "Press a key..."
-msgstr "キーを押してください…"
-
-#: wxReaderDialog.py:28
-msgid "Press new key for"
-msgstr "新しいキーを押してください:"
-
-#: wxReaderDialog.py:117
-msgid "Action"
-msgstr "操作"
-
-#: wxReaderDialog.py:118
-msgid "Shortcut"
-msgstr "ショートカット"
-
-#: wxReaderDialog.py:125
-msgid "Edit Key"
-msgstr "編集"
-
-#: wxReaderDialog.py:126
-msgid "Clear Key"
-msgstr "クリア"
-
-#: wxReaderDialog.py:127
-msgid "Reset Defaults"
-msgstr "既定に戻す"
-
-#: wxReaderDialog.py:129 wxReaderDialog.py:1263
-msgid "Save"
-msgstr "保存"
-
-#: wxReaderDialog.py:130 wxReaderView.py:1143
-msgid "Cancel"
-msgstr "キャンセル"
-
-#: wxReaderDialog.py:190
-msgid "Reset all shortcuts to default?"
-msgstr "すべてのショートカットを既定に戻しますか？"
-
-#: wxReaderDialog.py:190 wxReaderDialog.py:1082 wxReaderDialog.py:1637
-#: wxReaderDialog.py:1864
-msgid "Confirm"
-msgstr "確認"
-
-#: wxReaderDialog.py:200
-msgid "Table of Contents"
-msgstr "目次"
-
-#: wxReaderDialog.py:217
-msgid "Filter sections..."
-msgstr "セクションを絞り込み…"
-
-#: wxReaderDialog.py:231
-msgid "sections"
-msgstr "セクション"
-
-#: wxReaderDialog.py:235 wxReaderDialog.py:324 wxReaderDialog.py:393
-#: wxReaderDialog.py:869 wxReaderDialog.py:923 wxReaderDialog.py:1418
-msgid "Close"
-msgstr "閉じる"
-
-#: wxReaderDialog.py:308
-msgid "Extracted Page Text"
-msgstr "抽出したページテキスト"
-
-#: wxReaderDialog.py:323
-msgid "Copy All"
-msgstr "すべてコピー"
-
-#: wxReaderDialog.py:340
-msgid "Text copied to clipboard!"
-msgstr "テキストをクリップボードにコピーしました！"
-
-#: wxReaderDialog.py:342 wxReaderDialog.py:438
-msgid "Could not open clipboard."
-msgstr "クリップボードを開けませんでした。"
-
-#: wxReaderDialog.py:355
-msgid "Extract Images"
-msgstr "画像を抽出"
-
-#: wxReaderDialog.py:372
-msgid "Detected Images:"
-msgstr "検出した画像:"
-
-#: wxReaderDialog.py:386
-msgid "Preview:"
-msgstr "プレビュー:"
-
-#: wxReaderDialog.py:391
-msgid "Copy"
-msgstr "コピー"
-
-#: wxReaderDialog.py:392
-msgid "Save to..."
-msgstr "名前を付けて保存…"
-
-#: wxReaderDialog.py:436
-msgid "Image copied to clipboard."
-msgstr "画像をクリップボードにコピーしました。"
-
-#: wxReaderDialog.py:449
-msgid "Save Image"
-msgstr "画像を保存"
-
-#: wxReaderDialog.py:456
-msgid "Saved to"
-msgstr "保存先:"
-
-#: wxReaderDialog.py:458 wxReaderDialog.py:1077
-msgid "Failed to save file"
-msgstr "ファイルの保存に失敗しました"
-
-#: wxReaderDialog.py:463
-msgid "Search Document"
-msgstr "文書を検索"
-
-#: wxReaderDialog.py:478
-msgid "Type text to search..."
-msgstr "検索するテキストを入力…"
-
-#: wxReaderDialog.py:480
-msgid "Find"
-msgstr "検索"
-
-#: wxReaderDialog.py:490
-msgid "Context Snippet"
-msgstr "周辺の抜粋"
-
-#: wxReaderDialog.py:495 wxReaderLibrary.py:511
-msgid "Ready"
-msgstr "準備完了"
-
-#: wxReaderDialog.py:515
-msgid "Searching..."
-msgstr "検索中…"
-
-#: wxReaderDialog.py:562
-msgid "Search complete. Found:"
-msgstr "検索が完了しました。見つかった件数:"
-
-#: wxReaderDialog.py:584
-msgid "Margin:"
-msgstr "余白:"
-
-#: wxReaderDialog.py:592
-msgid "Gap:"
-msgstr "間隔:"
-
-#: wxReaderDialog.py:640
-msgid "Current"
-msgstr "現在"
-
-#: wxReaderDialog.py:643 wxReaderDialog.py:1262
-msgid "New"
-msgstr "新規"
-
-#: wxReaderDialog.py:647
-msgid "Select Color"
-msgstr "色を選択"
-
-#: wxReaderDialog.py:804
-msgid "About"
-msgstr "このソフトについて"
-
-#: wxReaderDialog.py:830
-msgid "Version"
-msgstr "バージョン"
-
-#: wxReaderDialog.py:864
-msgid "Visit GitHub Repository"
-msgstr "GitHub リポジトリを開く"
-
-#: wxReaderDialog.py:889
-msgid "Recent Files"
-msgstr "最近使ったファイル…"
-
-#: wxReaderDialog.py:905
-msgid "Search filename or path..."
-msgstr "ファイル名またはパスを検索…"
-
-#: wxReaderDialog.py:913
-msgid "Filename"
-msgstr "ファイル名"
-
-#: wxReaderDialog.py:914
-msgid "Location"
-msgstr "場所"
-
-#: wxReaderDialog.py:920
-msgid "Forget All"
-msgstr "すべて消去"
-
-#: wxReaderDialog.py:921
-msgid "Forget Item"
-msgstr "この項目を消去"
-
-#: wxReaderDialog.py:922
-msgid "Open"
-msgstr "開く"
-
-#: wxReaderDialog.py:986
-msgid "File not found."
-msgstr "ファイルが見つかりません。"
-
-#: wxReaderDialog.py:1004
-msgid "Clear all recent files history?"
-msgstr "最近使ったファイルの履歴をすべて消去しますか？"
-
-#: wxReaderDialog.py:1004
-msgid "Confirm Clear"
-msgstr "消去の確認"
-
-#: wxReaderDialog.py:1017
-msgid "Password Editor"
-msgstr "パスワードエディター"
-
-#: wxReaderDialog.py:1029
-msgid "Enter one password per line."
-msgstr "1 行に 1 つのパスワードを入力してください。"
-
-#: wxReaderDialog.py:1030
-msgid "WARNING: Passwords are stored in PLAIN TEXT."
-msgstr "警告: パスワードは平文で保存されます。"
-
-#: wxReaderDialog.py:1066
-msgid "Failed to load file"
-msgstr "ファイルの読み込みに失敗しました"
-
-#: wxReaderDialog.py:1082
-msgid "You have unsaved changes. Exit anyway?"
-msgstr "保存されていない変更があります。それでも終了しますか？"
-
-#: wxReaderDialog.py:1091
-msgid "Shader Settings"
-msgstr "シェーダー設定"
-
-#: wxReaderDialog.py:1229
-msgid "Effect Groups"
-msgstr "エフェクトグループ"
-
-#: wxReaderDialog.py:1249
-msgid "Saved Effect Groups"
-msgstr "保存済みエフェクトグループ"
-
-#: wxReaderDialog.py:1254
-msgid "Group:"
-msgstr "グループ："
-
-#: wxReaderDialog.py:1261
-msgid "Load"
-msgstr "読み込む"
-
-#: wxReaderDialog.py:1264
-msgid "Save As..."
-msgstr "名前を付けて保存…"
-
-#: wxReaderDialog.py:1265
-msgid "Rename..."
-msgstr "名前を変更..."
-
-#: wxReaderDialog.py:1266
-msgid "Delete"
-msgstr "削除"
-
-#: wxReaderDialog.py:1283
-msgid "Restore the current effect group when wxReader starts"
-msgstr "wxReader の起動時に現在のエフェクトグループを復元する"
-
-#: wxReaderDialog.py:1303
-msgid "Effect Library"
-msgstr "エフェクトライブラリ"
-
-#: wxReaderDialog.py:1312
-msgid "Add Selected"
-msgstr "選択を追加"
-
-#: wxReaderDialog.py:1332 wxReaderDialog.py:1547
-msgid "Current Effect Group"
-msgstr "現在のエフェクトグループ"
-
-#: wxReaderDialog.py:1339
-msgid "#"
-msgstr ""
-
-#: wxReaderDialog.py:1340 wxReaderDialog.py:1346
-msgid "Enabled"
-msgstr "有効"
-
-#: wxReaderDialog.py:1341
-msgid "Effect"
-msgstr "エフェクト"
-
-#: wxReaderDialog.py:1342
-msgid "uStrength"
-msgstr ""
-
-#: wxReaderDialog.py:1347
-msgid "Remove"
-msgstr "削除"
-
-#: wxReaderDialog.py:1348
-msgid "Move Up"
-msgstr "上へ移動"
-
-#: wxReaderDialog.py:1349
-msgid "Move Down"
-msgstr "下へ移動"
-
-#: wxReaderDialog.py:1371
-msgid "Selected Effect"
-msgstr "選択中のエフェクト"
-
-#: wxReaderDialog.py:1598
-msgid "Some saved effects are unavailable:"
-msgstr "一部の保存済みエフェクトは利用できません："
-
-#: wxReaderDialog.py:1605
-msgid "Enter an effect-group name:"
-msgstr "エフェクトグループ名を入力してください："
-
-#: wxReaderDialog.py:1616
-msgid "The group name cannot be empty."
-msgstr "グループ名を空にすることはできません。"
-
-#: wxReaderDialog.py:1621
-msgid "The group name must be 80 characters or fewer."
-msgstr "グループ名は 80 文字以内にしてください。"
-
-#: wxReaderDialog.py:1636
-msgid "Replace the existing effect group?"
-msgstr "既存のエフェクトグループを置き換えますか？"
-
-#: wxReaderDialog.py:1649 wxReaderDialog.py:1818
-msgid "Effect group saved."
-msgstr "エフェクトグループを保存しました。"
-
-#: wxReaderDialog.py:1713
-msgid "Other"
-msgstr "その他"
-
-#: wxReaderDialog.py:1734 wxReaderDialog.py:1785
-msgid "On"
-msgstr "オン"
-
-#: wxReaderDialog.py:1734 wxReaderDialog.py:1785
+#: wxReader.py:1118 wxReaderDialog.py:1735 wxReaderDialog.py:1786
 msgid "Off"
 msgstr "オフ"
 
-#: wxReaderDialog.py:1824
+#: wxReader.py:1119
+msgid "Focus Band"
+msgstr "フォーカスバンド"
+
+#: wxReader.py:1120
+msgid "Focus Curtain"
+msgstr "フォーカスカーテン"
+
+#: wxReader.py:1127
+msgid "Mouse Control"
+msgstr "マウス操作"
+
+#: wxReader.py:1128
+msgid "Keyboard Control"
+msgstr "キーボード操作"
+
+#: wxReader.py:1134
+msgid "Help and Settings..."
+msgstr "ヘルプと設定..."
+
+#: wxReader.py:1136
+msgid "&Accessibility"
+msgstr "アクセシビリティ(&A)"
+
+#: wxReader.py:1140
+msgid "&About"
+msgstr "このソフトについて(&A)"
+
+#: wxReader.py:1141
+msgid "&Info"
+msgstr "情報(&I)"
+
+#: wxReader.py:1144
+msgid "Check for Updates..."
+msgstr "更新を確認…"
+
+#: wxReader.py:1149
+msgid "&Help Topics"
+msgstr "ヘルプ トピック(&H)"
+
+#: wxReader.py:1679
+msgid "Need at least 2 tabs to split."
+msgstr "分割するには少なくとも2つのタブが必要です。"
+
+#: wxReader.py:2122
+msgid "Copy filename"
+msgstr "ファイル名をコピー"
+
+#: wxReader.py:2123
+msgid "Copy path"
+msgstr "パスをコピー"
+
+#: wxReader.py:2125
+msgid "Properties"
+msgstr "プロパティ"
+
+#: wxReader.py:2129
+msgid "Unable to open clipboard"
+msgstr "クリップボードを開けません"
+
+#: wxReader.py:2163
+msgid "Unable to open properties"
+msgstr "プロパティを開けません"
+
+#: wxReader.py:2269 wxReaderDialog.py:490
+msgid "Page"
+msgstr "ページ"
+
+#: wxReader.py:2274
+msgid "<No text found on visible pages.>"
+msgstr "<表示中のページにテキストが見つかりません。>"
+
+#: wxReader.py:2283
+msgid "Failed to extract text:"
+msgstr "テキストの抽出に失敗しました:"
+
+#: wxReader.py:2315
+msgid "Error extracting images:"
+msgstr "画像の抽出エラー:"
+
+#: wxReader.py:2322
+msgid "No images found on the visible page(s)."
+msgstr "表示中のページに画像が見つかりません。"
+
+#: wxReader.py:2375
+msgid "Enter page number"
+msgstr "ページ番号を入力"
+
+#: wxReader.py:2385
+msgid "Page number out of range."
+msgstr "ページ番号が範囲外です。"
+
+#: wxReader.py:2387
+msgid "Invalid number."
+msgstr "無効な番号です。"
+
+#: wxReader.py:2441
+msgid "Numbers must be between 0 and 999."
+msgstr "数値は 0〜999 の間で入力してください。"
+
+#: wxReader.py:2443
+msgid "Please enter integers only."
+msgstr "整数のみ入力してください。"
+
+#: wxReader.py:2605 wxReader.py:2750
+msgid "Restart is required."
+msgstr "再起動が必要です。"
+
+#: wxReaderDialog.py:25
+msgid "Press a key..."
+msgstr "キーを押してください…"
+
+#: wxReaderDialog.py:29
+msgid "Press new key for"
+msgstr "新しいキーを押してください:"
+
+#: wxReaderDialog.py:118
+msgid "Action"
+msgstr "操作"
+
+#: wxReaderDialog.py:119
+msgid "Shortcut"
+msgstr "ショートカット"
+
+#: wxReaderDialog.py:126
+msgid "Edit Key"
+msgstr "編集"
+
+#: wxReaderDialog.py:127
+msgid "Clear Key"
+msgstr "クリア"
+
+#: wxReaderDialog.py:128
+msgid "Reset Defaults"
+msgstr "既定に戻す"
+
+#: wxReaderDialog.py:130 wxReaderDialog.py:1264
+msgid "Save"
+msgstr "保存"
+
+#: wxReaderDialog.py:131 wxReaderView.py:1271
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: wxReaderDialog.py:191
+msgid "Reset all shortcuts to default?"
+msgstr "すべてのショートカットを既定に戻しますか？"
+
+#: wxReaderDialog.py:191 wxReaderDialog.py:1083 wxReaderDialog.py:1638
+#: wxReaderDialog.py:1865
+msgid "Confirm"
+msgstr "確認"
+
+#: wxReaderDialog.py:201
+msgid "Table of Contents"
+msgstr "目次"
+
+#: wxReaderDialog.py:218
+msgid "Filter sections..."
+msgstr "セクションを絞り込み…"
+
+#: wxReaderDialog.py:232
+msgid "sections"
+msgstr "セクション"
+
+#: wxReaderDialog.py:236 wxReaderDialog.py:325 wxReaderDialog.py:394
+#: wxReaderDialog.py:870 wxReaderDialog.py:924 wxReaderDialog.py:1419
+msgid "Close"
+msgstr "閉じる"
+
+#: wxReaderDialog.py:309
+msgid "Extracted Page Text"
+msgstr "抽出したページテキスト"
+
+#: wxReaderDialog.py:324
+msgid "Copy All"
+msgstr "すべてコピー"
+
+#: wxReaderDialog.py:341
+msgid "Text copied to clipboard!"
+msgstr "テキストをクリップボードにコピーしました！"
+
+#: wxReaderDialog.py:343 wxReaderDialog.py:439
+msgid "Could not open clipboard."
+msgstr "クリップボードを開けませんでした。"
+
+#: wxReaderDialog.py:356
+msgid "Extract Images"
+msgstr "画像を抽出"
+
+#: wxReaderDialog.py:373
+msgid "Detected Images:"
+msgstr "検出した画像:"
+
+#: wxReaderDialog.py:387
+msgid "Preview:"
+msgstr "プレビュー:"
+
+#: wxReaderDialog.py:392
+msgid "Copy"
+msgstr "コピー"
+
+#: wxReaderDialog.py:393
+msgid "Save to..."
+msgstr "名前を付けて保存…"
+
+#: wxReaderDialog.py:437
+msgid "Image copied to clipboard."
+msgstr "画像をクリップボードにコピーしました。"
+
+#: wxReaderDialog.py:450
+msgid "Save Image"
+msgstr "画像を保存"
+
+#: wxReaderDialog.py:457
+msgid "Saved to"
+msgstr "保存先:"
+
+#: wxReaderDialog.py:459 wxReaderDialog.py:1078
+msgid "Failed to save file"
+msgstr "ファイルの保存に失敗しました"
+
+#: wxReaderDialog.py:464
+msgid "Search Document"
+msgstr "文書を検索"
+
+#: wxReaderDialog.py:479
+msgid "Type text to search..."
+msgstr "検索するテキストを入力…"
+
+#: wxReaderDialog.py:481
+msgid "Find"
+msgstr "検索"
+
+#: wxReaderDialog.py:491
+msgid "Context Snippet"
+msgstr "周辺の抜粋"
+
+#: wxReaderDialog.py:496 wxReaderLibrary.py:511
+msgid "Ready"
+msgstr "準備完了"
+
+#: wxReaderDialog.py:516
+msgid "Searching..."
+msgstr "検索中…"
+
+#: wxReaderDialog.py:563
+msgid "Search complete. Found:"
+msgstr "検索が完了しました。見つかった件数:"
+
+#: wxReaderDialog.py:585
+msgid "Margin:"
+msgstr "余白:"
+
+#: wxReaderDialog.py:593
+msgid "Gap:"
+msgstr "間隔:"
+
+#: wxReaderDialog.py:641
+msgid "Current"
+msgstr "現在"
+
+#: wxReaderDialog.py:644 wxReaderDialog.py:1263
+msgid "New"
+msgstr "新規"
+
+#: wxReaderDialog.py:648
+msgid "Select Color"
+msgstr "色を選択"
+
+#: wxReaderDialog.py:805
+msgid "About"
+msgstr "このソフトについて"
+
+#: wxReaderDialog.py:831
+msgid "Version"
+msgstr "バージョン"
+
+#: wxReaderDialog.py:865
+msgid "Visit GitHub Repository"
+msgstr "GitHub リポジトリを開く"
+
+#: wxReaderDialog.py:890
+msgid "Recent Files"
+msgstr "最近使ったファイル…"
+
+#: wxReaderDialog.py:906
+msgid "Search filename or path..."
+msgstr "ファイル名またはパスを検索…"
+
+#: wxReaderDialog.py:914
+msgid "Filename"
+msgstr "ファイル名"
+
+#: wxReaderDialog.py:915
+msgid "Location"
+msgstr "場所"
+
+#: wxReaderDialog.py:921
+msgid "Forget All"
+msgstr "すべて消去"
+
+#: wxReaderDialog.py:922
+msgid "Forget Item"
+msgstr "この項目を消去"
+
+#: wxReaderDialog.py:923
+msgid "Open"
+msgstr "開く"
+
+#: wxReaderDialog.py:987
+msgid "File not found."
+msgstr "ファイルが見つかりません。"
+
+#: wxReaderDialog.py:1005
+msgid "Clear all recent files history?"
+msgstr "最近使ったファイルの履歴をすべて消去しますか？"
+
+#: wxReaderDialog.py:1005
+msgid "Confirm Clear"
+msgstr "消去の確認"
+
+#: wxReaderDialog.py:1018
+msgid "Password Editor"
+msgstr "パスワードエディター"
+
+#: wxReaderDialog.py:1030
+msgid "Enter one password per line."
+msgstr "1 行に 1 つのパスワードを入力してください。"
+
+#: wxReaderDialog.py:1031
+msgid "WARNING: Passwords are stored in PLAIN TEXT."
+msgstr "警告: パスワードは平文で保存されます。"
+
+#: wxReaderDialog.py:1067
+msgid "Failed to load file"
+msgstr "ファイルの読み込みに失敗しました"
+
+#: wxReaderDialog.py:1083
+msgid "You have unsaved changes. Exit anyway?"
+msgstr "保存されていない変更があります。それでも終了しますか？"
+
+#: wxReaderDialog.py:1092
+msgid "Shader Settings"
+msgstr "シェーダー設定"
+
+#: wxReaderDialog.py:1230
+msgid "Effect Groups"
+msgstr "エフェクトグループ"
+
+#: wxReaderDialog.py:1250
+msgid "Saved Effect Groups"
+msgstr "保存済みエフェクトグループ"
+
+#: wxReaderDialog.py:1255
+msgid "Group:"
+msgstr "グループ："
+
+#: wxReaderDialog.py:1262
+msgid "Load"
+msgstr "読み込む"
+
+#: wxReaderDialog.py:1265
+msgid "Save As..."
+msgstr "名前を付けて保存…"
+
+#: wxReaderDialog.py:1266
+msgid "Rename..."
+msgstr "名前を変更..."
+
+#: wxReaderDialog.py:1267
+msgid "Delete"
+msgstr "削除"
+
+#: wxReaderDialog.py:1284
+msgid "Restore the current effect group when wxReader starts"
+msgstr "wxReader の起動時に現在のエフェクトグループを復元する"
+
+#: wxReaderDialog.py:1304
+msgid "Effect Library"
+msgstr "エフェクトライブラリ"
+
+#: wxReaderDialog.py:1313
+msgid "Add Selected"
+msgstr "選択を追加"
+
+#: wxReaderDialog.py:1333 wxReaderDialog.py:1548
+msgid "Current Effect Group"
+msgstr "現在のエフェクトグループ"
+
+#: wxReaderDialog.py:1340
+msgid "#"
+msgstr ""
+
+#: wxReaderDialog.py:1341 wxReaderDialog.py:1347
+msgid "Enabled"
+msgstr "有効"
+
+#: wxReaderDialog.py:1342
+msgid "Effect"
+msgstr "エフェクト"
+
+#: wxReaderDialog.py:1343
+msgid "uStrength"
+msgstr ""
+
+#: wxReaderDialog.py:1348
+msgid "Remove"
+msgstr "削除"
+
+#: wxReaderDialog.py:1349
+msgid "Move Up"
+msgstr "上へ移動"
+
+#: wxReaderDialog.py:1350
+msgid "Move Down"
+msgstr "下へ移動"
+
+#: wxReaderDialog.py:1372
+msgid "Selected Effect"
+msgstr "選択中のエフェクト"
+
+#: wxReaderDialog.py:1599
+msgid "Some saved effects are unavailable:"
+msgstr "一部の保存済みエフェクトは利用できません："
+
+#: wxReaderDialog.py:1606
+msgid "Enter an effect-group name:"
+msgstr "エフェクトグループ名を入力してください："
+
+#: wxReaderDialog.py:1617
+msgid "The group name cannot be empty."
+msgstr "グループ名を空にすることはできません。"
+
+#: wxReaderDialog.py:1622
+msgid "The group name must be 80 characters or fewer."
+msgstr "グループ名は 80 文字以内にしてください。"
+
+#: wxReaderDialog.py:1637
+msgid "Replace the existing effect group?"
+msgstr "既存のエフェクトグループを置き換えますか？"
+
+#: wxReaderDialog.py:1650 wxReaderDialog.py:1819
+msgid "Effect group saved."
+msgstr "エフェクトグループを保存しました。"
+
+#: wxReaderDialog.py:1714
+msgid "Other"
+msgstr "その他"
+
+#: wxReaderDialog.py:1735 wxReaderDialog.py:1786
+msgid "On"
+msgstr "オン"
+
+#: wxReaderDialog.py:1825
 msgid "Save Effect Group"
 msgstr "エフェクトグループ..."
 
-#: wxReaderDialog.py:1834
+#: wxReaderDialog.py:1835
 msgid "Rename Effect Group"
 msgstr "エフェクトグループ名を変更"
 
-#: wxReaderDialog.py:1844
+#: wxReaderDialog.py:1845
 msgid "Another effect group already uses that name."
 msgstr "別のエフェクトグループでその名前が既に使用されています。"
 
-#: wxReaderDialog.py:1863
+#: wxReaderDialog.py:1864
 msgid "Delete this saved effect group?"
 msgstr "この保存済みエフェクトグループを削除しますか？"
+
+#: wxReaderDialog.py:1973
+msgid "Reading Ruler Settings"
+msgstr "読書ガイドの設定"
+
+#: wxReaderDialog.py:1978
+msgid "Ruler height (DIP)"
+msgstr "ガイドの高さ（DIP）"
+
+#: wxReaderDialog.py:1979
+msgid "Cursor anchor from top (%)"
+msgstr "上端からのカーソル基準位置（%）"
+
+#: wxReaderDialog.py:1980
+msgid "Dim amount (%)"
+msgstr "暗くする度合い（%）"
+
+#: wxReaderDialog.py:1988
+msgid ""
+"Keyboard:\n"
+"\n"
+"W/S move, Q/E jump to top/bottom.\n"
+"A/D decrease/increase Focus Band height."
+msgstr ""
+"キーボード操作：\n"
+"\n"
+"W/S で移動、Q/E で上端/下端へジャンプします。\n"
+"A/D でフォーカスバンドの高さを縮小/拡大します。"
+
+#: wxReaderDialog.py:1990
+msgid "Reset"
+msgstr "リセット"
 
 #: wxReaderLibrary.py:456
 msgid "wxReader Gallery"
@@ -785,68 +862,68 @@ msgstr "完了。"
 msgid "Loading thumbnails..."
 msgstr "サムネイルを読み込み中…"
 
-#: wxReaderUpdater.py:49
+#: wxReaderUpdater.py:53
 msgid "Failed to check for updates."
 msgstr "更新の確認に失敗しました。"
 
-#: wxReaderUpdater.py:64
+#: wxReaderUpdater.py:68
 msgid "You are using the latest version."
 msgstr "最新版を使用しています。"
 
-#: wxReaderUpdater.py:69
+#: wxReaderUpdater.py:73
 msgid "Update Available"
 msgstr "更新があります"
 
-#: wxReaderUpdater.py:83
+#: wxReaderUpdater.py:87
 msgid "A new version is available!"
 msgstr "新しいバージョンがあります！"
 
-#: wxReaderUpdater.py:87
+#: wxReaderUpdater.py:91
 #, python-brace-format
 msgid "Current: v{current}  ➜  New: v{new}"
 msgstr "現在: v{current} ➜ 新: v{new}"
 
-#: wxReaderUpdater.py:96
+#: wxReaderUpdater.py:100
 msgid "Release Notes:"
 msgstr "リリースノート:"
 
-#: wxReaderUpdater.py:106
+#: wxReaderUpdater.py:110
 msgid "Ignore"
 msgstr "無視"
 
-#: wxReaderUpdater.py:107
+#: wxReaderUpdater.py:111
 msgid "View Release Page"
 msgstr "リリースページを表示"
 
-#: wxReaderView.py:170
+#: wxReaderView.py:298
 msgid "Nav Up"
 msgstr "前のページ"
 
-#: wxReaderView.py:171
+#: wxReaderView.py:299
 msgid "Nav Down"
 msgstr "次のページ"
 
-#: wxReaderView.py:172
+#: wxReaderView.py:300
 msgid "Single P"
 msgstr "単一ページ"
 
-#: wxReaderView.py:173
+#: wxReaderView.py:301
 msgid "Double P"
 msgstr "見開き"
 
-#: wxReaderView.py:174
+#: wxReaderView.py:302
 msgid "Zoom In"
 msgstr "拡大"
 
-#: wxReaderView.py:175
+#: wxReaderView.py:303
 msgid "Zoom Out"
 msgstr "縮小"
 
-#: wxReaderView.py:176
+#: wxReaderView.py:304
 msgid "Fit Page"
 msgstr "ページに合わせる"
 
-#: wxReaderView.py:177
+#: wxReaderView.py:305
 msgid "Fit Width"
 msgstr "幅に合わせる"
 
@@ -855,4 +932,3 @@ msgstr "幅に合わせる"
 
 #~ msgid "Generating covers..."
 #~ msgstr "カバーを生成中…"
-

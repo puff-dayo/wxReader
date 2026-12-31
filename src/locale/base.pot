@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-13 17:09+0800\n"
+"POT-Creation-Date: 2026-12-31 17:05+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,722 +17,794 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: wxReader.py:427
+#: wxReader.py:443
 msgid "Search Outline"
 msgstr ""
 
-#: wxReader.py:437
+#: wxReader.py:453
 msgid "Outline"
 msgstr ""
 
-#: wxReader.py:446
+#: wxReader.py:462
 msgid "Dir Up"
 msgstr ""
 
-#: wxReader.py:449
+#: wxReader.py:465
 msgid "Locate"
 msgstr ""
 
-#: wxReader.py:452 wxReader.py:483
+#: wxReader.py:468 wxReader.py:499
 msgid "Gallery"
 msgstr ""
 
-#: wxReader.py:472
+#: wxReader.py:488
 msgid "File Browser"
 msgstr ""
 
-#: wxReader.py:481 wxReaderLibrary.py:486
+#: wxReader.py:497 wxReaderLibrary.py:486
 msgid "Refresh"
 msgstr ""
 
-#: wxReader.py:488
+#: wxReader.py:504
 msgid "Newest"
 msgstr ""
 
-#: wxReader.py:489
+#: wxReader.py:505
 msgid "Oldest"
 msgstr ""
 
-#: wxReader.py:539
+#: wxReader.py:555
 msgid "Clear search"
 msgstr ""
 
-#: wxReader.py:540
+#: wxReader.py:556
 msgid "Open a random book"
 msgstr ""
 
-#: wxReader.py:562
+#: wxReader.py:578
 msgid "Folder List"
 msgstr ""
 
-#: wxReader.py:724
+#: wxReader.py:743
 msgid "Blank Tab"
 msgstr ""
 
-#: wxReader.py:804
+#: wxReader.py:860
 msgid "&Open..."
 msgstr ""
 
-#: wxReader.py:805
+#: wxReader.py:861
 msgid "&Close"
 msgstr ""
 
-#: wxReader.py:810
+#: wxReader.py:866
 msgid "&Gallery Mode"
 msgstr ""
 
-#: wxReader.py:815
+#: wxReader.py:871
 msgid "Recent Files..."
 msgstr ""
 
-#: wxReader.py:818
+#: wxReader.py:874
 msgid "Reopen Last Files"
 msgstr ""
 
-#: wxReader.py:823
+#: wxReader.py:879
 msgid "Edit pswd.txt"
 msgstr ""
 
-#: wxReader.py:828
+#: wxReader.py:884
 msgid "Dark Mode"
 msgstr ""
 
-#: wxReader.py:832
+#: wxReader.py:888
 msgid "Preferences"
 msgstr ""
 
-#: wxReader.py:845
+#: wxReader.py:899
 msgid "Languages..."
 msgstr ""
 
-#: wxReader.py:848
+#: wxReader.py:902
 msgid "E&xit"
 msgstr ""
 
-#: wxReader.py:850
+#: wxReader.py:904
 msgid "&File"
 msgstr ""
 
-#: wxReader.py:856
+#: wxReader.py:910
 msgid "EPUB Comic Mode"
 msgstr ""
 
-#: wxReader.py:861
+#: wxReader.py:915
 msgid "Show &Sidebar"
 msgstr ""
 
-#: wxReader.py:865
+#: wxReader.py:919
 msgid "Switch Sidebar Tab"
 msgstr ""
 
-#: wxReader.py:868
+#: wxReader.py:922
 msgid "Show &Tab-bar"
 msgstr ""
 
-#: wxReader.py:871
+#: wxReader.py:925
 msgid "Multi-tab Mode"
 msgstr ""
 
-#: wxReader.py:874
+#: wxReader.py:928
 msgid "Split Top Bar Tabs"
 msgstr ""
 
-#: wxReader.py:881
+#: wxReader.py:935
 msgid "Single Page View"
 msgstr ""
 
-#: wxReader.py:882
+#: wxReader.py:936
 msgid "Two Page View"
 msgstr ""
 
-#: wxReader.py:883
+#: wxReader.py:937
 msgid "Flow Mode"
 msgstr ""
 
-#: wxReader.py:887
+#: wxReader.py:941
 msgid "Add Blank Page at Start"
 msgstr ""
 
-#: wxReader.py:893
+#: wxReader.py:947
 msgid "Left-to-Right"
 msgstr ""
 
-#: wxReader.py:894
+#: wxReader.py:948
 msgid "Right-to-Left"
 msgstr ""
 
-#: wxReader.py:896
+#: wxReader.py:950
 msgid "Page &Direction"
 msgstr ""
 
-#: wxReader.py:906
+#: wxReader.py:960
 msgid "Zoom &In"
 msgstr ""
 
-#: wxReader.py:907
+#: wxReader.py:961
 msgid "Zoom &Out"
 msgstr ""
 
-#: wxReader.py:910
+#: wxReader.py:964
 msgid "Fit &Width"
 msgstr ""
 
-#: wxReader.py:911
+#: wxReader.py:965
 msgid "Fit &Page"
 msgstr ""
 
-#: wxReader.py:912
+#: wxReader.py:966
 msgid "Manual Zoom"
 msgstr ""
 
-#: wxReader.py:916
+#: wxReader.py:970
 msgid "Scroll Lock"
 msgstr ""
 
-#: wxReader.py:920 wxReader.py:2271
+#: wxReader.py:974 wxReader.py:2428
 msgid "Set Margin and Gap"
 msgstr ""
 
-#: wxReader.py:924
+#: wxReader.py:978
 msgid "Background Color…"
 msgstr ""
 
-#: wxReader.py:929
+#: wxReader.py:983
 msgid "Larger Font"
 msgstr ""
 
-#: wxReader.py:930
+#: wxReader.py:984
 msgid "Smaller Font"
 msgstr ""
 
-#: wxReader.py:934
+#: wxReader.py:988
 msgid "Full &Screen"
 msgstr ""
 
-#: wxReader.py:944
+#: wxReader.py:998
 msgid "Bilinear"
 msgstr ""
 
-#: wxReader.py:945
+#: wxReader.py:999
 msgid "Lanczos"
 msgstr ""
 
-#: wxReader.py:946
+#: wxReader.py:1000
 msgid "DeMoiré"
 msgstr ""
 
-#: wxReader.py:948
+#: wxReader.py:1002
 msgid "Render Quality"
 msgstr ""
 
-#: wxReader.py:958
+#: wxReader.py:1012
 msgid "Potato"
 msgstr ""
 
-#: wxReader.py:959
+#: wxReader.py:1013
 msgid "Low"
 msgstr ""
 
-#: wxReader.py:960
+#: wxReader.py:1014
 msgid "Balanced"
 msgstr ""
 
-#: wxReader.py:961
+#: wxReader.py:1015
 msgid "Default"
 msgstr ""
 
-#: wxReader.py:962
+#: wxReader.py:1016
 msgid "Performance"
 msgstr ""
 
-#: wxReader.py:964
+#: wxReader.py:1018
 msgid "Memory Usage"
 msgstr ""
 
-#: wxReader.py:966
+#: wxReader.py:1020
 msgid "&View"
 msgstr ""
 
-#: wxReader.py:975
+#: wxReader.py:1029
 msgid "Previous Page"
 msgstr ""
 
-#: wxReader.py:976
+#: wxReader.py:1030
 msgid "Next Page"
 msgstr ""
 
-#: wxReader.py:977
+#: wxReader.py:1031
 msgid "&Go to Page..."
 msgstr ""
 
-#: wxReader.py:982
+#: wxReader.py:1036
 msgid "External Control"
 msgstr ""
 
-#: wxReader.py:988
+#: wxReader.py:1042
 msgid "&Find..."
 msgstr ""
 
-#: wxReader.py:991
+#: wxReader.py:1045
 msgid "Show TOC Dialog..."
 msgstr ""
 
-#: wxReader.py:993
+#: wxReader.py:1047
 msgid "&Navigate"
 msgstr ""
 
-#: wxReader.py:999
+#: wxReader.py:1053
 msgid "Extract Page Text"
 msgstr ""
 
-#: wxReader.py:1002
+#: wxReader.py:1056
 msgid "Extract Page Images"
 msgstr ""
 
-#: wxReader.py:1007
+#: wxReader.py:1061
 msgid "Shader Settings..."
 msgstr ""
 
-#: wxReader.py:1012
+#: wxReader.py:1066
 msgid "None / Turn Off"
 msgstr ""
 
-#: wxReader.py:1057
+#: wxReader.py:1111
 msgid "Use Effect Group..."
 msgstr ""
 
-#: wxReader.py:1059
+#: wxReader.py:1113
 msgid "&Process"
 msgstr ""
 
-#: wxReader.py:1063
-msgid "&About"
-msgstr ""
-
-#: wxReader.py:1064
-msgid "&Info"
-msgstr ""
-
-#: wxReader.py:1067
-msgid "Check for Updates..."
-msgstr ""
-
-#: wxReader.py:1072
-msgid "&Help Topics"
-msgstr ""
-
-#: wxReader.py:1603
-msgid "Need at least 2 tabs to split."
-msgstr ""
-
-#: wxReader.py:2112 wxReaderDialog.py:489
-msgid "Page"
-msgstr ""
-
-#: wxReader.py:2117
-msgid "<No text found on visible pages.>"
-msgstr ""
-
-#: wxReader.py:2126
-msgid "Failed to extract text:"
-msgstr ""
-
-#: wxReader.py:2158
-msgid "Error extracting images:"
-msgstr ""
-
-#: wxReader.py:2165
-msgid "No images found on the visible page(s)."
-msgstr ""
-
-#: wxReader.py:2218
-msgid "Enter page number"
-msgstr ""
-
-#: wxReader.py:2228
-msgid "Page number out of range."
-msgstr ""
-
-#: wxReader.py:2230
-msgid "Invalid number."
-msgstr ""
-
-#: wxReader.py:2284
-msgid "Numbers must be between 0 and 999."
-msgstr ""
-
-#: wxReader.py:2286
-msgid "Please enter integers only."
-msgstr ""
-
-#: wxReader.py:2448 wxReader.py:2593
-msgid "Restart is required."
-msgstr ""
-
-#: wxReaderDialog.py:24
-msgid "Press a key..."
-msgstr ""
-
-#: wxReaderDialog.py:28
-msgid "Press new key for"
-msgstr ""
-
-#: wxReaderDialog.py:117
-msgid "Action"
-msgstr ""
-
-#: wxReaderDialog.py:118
-msgid "Shortcut"
-msgstr ""
-
-#: wxReaderDialog.py:125
-msgid "Edit Key"
-msgstr ""
-
-#: wxReaderDialog.py:126
-msgid "Clear Key"
-msgstr ""
-
-#: wxReaderDialog.py:127
-msgid "Reset Defaults"
-msgstr ""
-
-#: wxReaderDialog.py:129 wxReaderDialog.py:1263
-msgid "Save"
-msgstr ""
-
-#: wxReaderDialog.py:130 wxReaderView.py:1143
-msgid "Cancel"
-msgstr ""
-
-#: wxReaderDialog.py:190
-msgid "Reset all shortcuts to default?"
-msgstr ""
-
-#: wxReaderDialog.py:190 wxReaderDialog.py:1082 wxReaderDialog.py:1637
-#: wxReaderDialog.py:1864
-msgid "Confirm"
-msgstr ""
-
-#: wxReaderDialog.py:200
-msgid "Table of Contents"
-msgstr ""
-
-#: wxReaderDialog.py:217
-msgid "Filter sections..."
-msgstr ""
-
-#: wxReaderDialog.py:231
-msgid "sections"
-msgstr ""
-
-#: wxReaderDialog.py:235 wxReaderDialog.py:324 wxReaderDialog.py:393
-#: wxReaderDialog.py:869 wxReaderDialog.py:923 wxReaderDialog.py:1418
-msgid "Close"
-msgstr ""
-
-#: wxReaderDialog.py:308
-msgid "Extracted Page Text"
-msgstr ""
-
-#: wxReaderDialog.py:323
-msgid "Copy All"
-msgstr ""
-
-#: wxReaderDialog.py:340
-msgid "Text copied to clipboard!"
-msgstr ""
-
-#: wxReaderDialog.py:342 wxReaderDialog.py:438
-msgid "Could not open clipboard."
-msgstr ""
-
-#: wxReaderDialog.py:355
-msgid "Extract Images"
-msgstr ""
-
-#: wxReaderDialog.py:372
-msgid "Detected Images:"
-msgstr ""
-
-#: wxReaderDialog.py:386
-msgid "Preview:"
-msgstr ""
-
-#: wxReaderDialog.py:391
-msgid "Copy"
-msgstr ""
-
-#: wxReaderDialog.py:392
-msgid "Save to..."
-msgstr ""
-
-#: wxReaderDialog.py:436
-msgid "Image copied to clipboard."
-msgstr ""
-
-#: wxReaderDialog.py:449
-msgid "Save Image"
-msgstr ""
-
-#: wxReaderDialog.py:456
-msgid "Saved to"
-msgstr ""
-
-#: wxReaderDialog.py:458 wxReaderDialog.py:1077
-msgid "Failed to save file"
-msgstr ""
-
-#: wxReaderDialog.py:463
-msgid "Search Document"
-msgstr ""
-
-#: wxReaderDialog.py:478
-msgid "Type text to search..."
-msgstr ""
-
-#: wxReaderDialog.py:480
-msgid "Find"
-msgstr ""
-
-#: wxReaderDialog.py:490
-msgid "Context Snippet"
-msgstr ""
-
-#: wxReaderDialog.py:495 wxReaderLibrary.py:511
-msgid "Ready"
-msgstr ""
-
-#: wxReaderDialog.py:515
-msgid "Searching..."
-msgstr ""
-
-#: wxReaderDialog.py:562
-msgid "Search complete. Found:"
-msgstr ""
-
-#: wxReaderDialog.py:584
-msgid "Margin:"
-msgstr ""
-
-#: wxReaderDialog.py:592
-msgid "Gap:"
-msgstr ""
-
-#: wxReaderDialog.py:640
-msgid "Current"
-msgstr ""
-
-#: wxReaderDialog.py:643 wxReaderDialog.py:1262
-msgid "New"
-msgstr ""
-
-#: wxReaderDialog.py:647
-msgid "Select Color"
-msgstr ""
-
-#: wxReaderDialog.py:804
-msgid "About"
-msgstr ""
-
-#: wxReaderDialog.py:830
-msgid "Version"
-msgstr ""
-
-#: wxReaderDialog.py:864
-msgid "Visit GitHub Repository"
-msgstr ""
-
-#: wxReaderDialog.py:889
-msgid "Recent Files"
-msgstr ""
-
-#: wxReaderDialog.py:905
-msgid "Search filename or path..."
-msgstr ""
-
-#: wxReaderDialog.py:913
-msgid "Filename"
-msgstr ""
-
-#: wxReaderDialog.py:914
-msgid "Location"
-msgstr ""
-
-#: wxReaderDialog.py:920
-msgid "Forget All"
-msgstr ""
-
-#: wxReaderDialog.py:921
-msgid "Forget Item"
-msgstr ""
-
-#: wxReaderDialog.py:922
-msgid "Open"
-msgstr ""
-
-#: wxReaderDialog.py:986
-msgid "File not found."
-msgstr ""
-
-#: wxReaderDialog.py:1004
-msgid "Clear all recent files history?"
-msgstr ""
-
-#: wxReaderDialog.py:1004
-msgid "Confirm Clear"
-msgstr ""
-
-#: wxReaderDialog.py:1017
-msgid "Password Editor"
-msgstr ""
-
-#: wxReaderDialog.py:1029
-msgid "Enter one password per line."
-msgstr ""
-
-#: wxReaderDialog.py:1030
-msgid "WARNING: Passwords are stored in PLAIN TEXT."
-msgstr ""
-
-#: wxReaderDialog.py:1066
-msgid "Failed to load file"
-msgstr ""
-
-#: wxReaderDialog.py:1082
-msgid "You have unsaved changes. Exit anyway?"
-msgstr ""
-
-#: wxReaderDialog.py:1091
-msgid "Shader Settings"
-msgstr ""
-
-#: wxReaderDialog.py:1229
-msgid "Effect Groups"
-msgstr ""
-
-#: wxReaderDialog.py:1249
-msgid "Saved Effect Groups"
-msgstr ""
-
-#: wxReaderDialog.py:1254
-msgid "Group:"
-msgstr ""
-
-#: wxReaderDialog.py:1261
-msgid "Load"
-msgstr ""
-
-#: wxReaderDialog.py:1264
-msgid "Save As..."
-msgstr ""
-
-#: wxReaderDialog.py:1265
-msgid "Rename..."
-msgstr ""
-
-#: wxReaderDialog.py:1266
-msgid "Delete"
-msgstr ""
-
-#: wxReaderDialog.py:1283
-msgid "Restore the current effect group when wxReader starts"
-msgstr ""
-
-#: wxReaderDialog.py:1303
-msgid "Effect Library"
-msgstr ""
-
-#: wxReaderDialog.py:1312
-msgid "Add Selected"
-msgstr ""
-
-#: wxReaderDialog.py:1332 wxReaderDialog.py:1547
-msgid "Current Effect Group"
-msgstr ""
-
-#: wxReaderDialog.py:1339
-msgid "#"
-msgstr ""
-
-#: wxReaderDialog.py:1340 wxReaderDialog.py:1346
-msgid "Enabled"
-msgstr ""
-
-#: wxReaderDialog.py:1341
-msgid "Effect"
-msgstr ""
-
-#: wxReaderDialog.py:1342
-msgid "uStrength"
-msgstr ""
-
-#: wxReaderDialog.py:1347
-msgid "Remove"
-msgstr ""
-
-#: wxReaderDialog.py:1348
-msgid "Move Up"
-msgstr ""
-
-#: wxReaderDialog.py:1349
-msgid "Move Down"
-msgstr ""
-
-#: wxReaderDialog.py:1371
-msgid "Selected Effect"
-msgstr ""
-
-#: wxReaderDialog.py:1598
-msgid "Some saved effects are unavailable:"
-msgstr ""
-
-#: wxReaderDialog.py:1605
-msgid "Enter an effect-group name:"
-msgstr ""
-
-#: wxReaderDialog.py:1616
-msgid "The group name cannot be empty."
-msgstr ""
-
-#: wxReaderDialog.py:1621
-msgid "The group name must be 80 characters or fewer."
-msgstr ""
-
-#: wxReaderDialog.py:1636
-msgid "Replace the existing effect group?"
-msgstr ""
-
-#: wxReaderDialog.py:1649 wxReaderDialog.py:1818
-msgid "Effect group saved."
-msgstr ""
-
-#: wxReaderDialog.py:1713
-msgid "Other"
-msgstr ""
-
-#: wxReaderDialog.py:1734 wxReaderDialog.py:1785
-msgid "On"
-msgstr ""
-
-#: wxReaderDialog.py:1734 wxReaderDialog.py:1785
+#: wxReader.py:1118 wxReaderDialog.py:1735 wxReaderDialog.py:1786
 msgid "Off"
 msgstr ""
 
-#: wxReaderDialog.py:1824
+#: wxReader.py:1119
+msgid "Focus Band"
+msgstr ""
+
+#: wxReader.py:1120
+msgid "Focus Curtain"
+msgstr ""
+
+#: wxReader.py:1127
+msgid "Mouse Control"
+msgstr ""
+
+#: wxReader.py:1128
+msgid "Keyboard Control"
+msgstr ""
+
+#: wxReader.py:1134
+msgid "Help and Settings..."
+msgstr ""
+
+#: wxReader.py:1136
+msgid "&Accessibility"
+msgstr ""
+
+#: wxReader.py:1140
+msgid "&About"
+msgstr ""
+
+#: wxReader.py:1141
+msgid "&Info"
+msgstr ""
+
+#: wxReader.py:1144
+msgid "Check for Updates..."
+msgstr ""
+
+#: wxReader.py:1149
+msgid "&Help Topics"
+msgstr ""
+
+#: wxReader.py:1679
+msgid "Need at least 2 tabs to split."
+msgstr ""
+
+#: wxReader.py:2122
+msgid "Copy filename"
+msgstr ""
+
+#: wxReader.py:2123
+msgid "Copy path"
+msgstr ""
+
+#: wxReader.py:2125
+msgid "Properties"
+msgstr ""
+
+#: wxReader.py:2129
+msgid "Unable to open clipboard"
+msgstr ""
+
+#: wxReader.py:2163
+msgid "Unable to open properties"
+msgstr ""
+
+#: wxReader.py:2269 wxReaderDialog.py:490
+msgid "Page"
+msgstr ""
+
+#: wxReader.py:2274
+msgid "<No text found on visible pages.>"
+msgstr ""
+
+#: wxReader.py:2283
+msgid "Failed to extract text:"
+msgstr ""
+
+#: wxReader.py:2315
+msgid "Error extracting images:"
+msgstr ""
+
+#: wxReader.py:2322
+msgid "No images found on the visible page(s)."
+msgstr ""
+
+#: wxReader.py:2375
+msgid "Enter page number"
+msgstr ""
+
+#: wxReader.py:2385
+msgid "Page number out of range."
+msgstr ""
+
+#: wxReader.py:2387
+msgid "Invalid number."
+msgstr ""
+
+#: wxReader.py:2441
+msgid "Numbers must be between 0 and 999."
+msgstr ""
+
+#: wxReader.py:2443
+msgid "Please enter integers only."
+msgstr ""
+
+#: wxReader.py:2605 wxReader.py:2750
+msgid "Restart is required."
+msgstr ""
+
+#: wxReaderDialog.py:25
+msgid "Press a key..."
+msgstr ""
+
+#: wxReaderDialog.py:29
+msgid "Press new key for"
+msgstr ""
+
+#: wxReaderDialog.py:118
+msgid "Action"
+msgstr ""
+
+#: wxReaderDialog.py:119
+msgid "Shortcut"
+msgstr ""
+
+#: wxReaderDialog.py:126
+msgid "Edit Key"
+msgstr ""
+
+#: wxReaderDialog.py:127
+msgid "Clear Key"
+msgstr ""
+
+#: wxReaderDialog.py:128
+msgid "Reset Defaults"
+msgstr ""
+
+#: wxReaderDialog.py:130 wxReaderDialog.py:1264
+msgid "Save"
+msgstr ""
+
+#: wxReaderDialog.py:131 wxReaderView.py:1271
+msgid "Cancel"
+msgstr ""
+
+#: wxReaderDialog.py:191
+msgid "Reset all shortcuts to default?"
+msgstr ""
+
+#: wxReaderDialog.py:191 wxReaderDialog.py:1083 wxReaderDialog.py:1638
+#: wxReaderDialog.py:1865
+msgid "Confirm"
+msgstr ""
+
+#: wxReaderDialog.py:201
+msgid "Table of Contents"
+msgstr ""
+
+#: wxReaderDialog.py:218
+msgid "Filter sections..."
+msgstr ""
+
+#: wxReaderDialog.py:232
+msgid "sections"
+msgstr ""
+
+#: wxReaderDialog.py:236 wxReaderDialog.py:325 wxReaderDialog.py:394
+#: wxReaderDialog.py:870 wxReaderDialog.py:924 wxReaderDialog.py:1419
+msgid "Close"
+msgstr ""
+
+#: wxReaderDialog.py:309
+msgid "Extracted Page Text"
+msgstr ""
+
+#: wxReaderDialog.py:324
+msgid "Copy All"
+msgstr ""
+
+#: wxReaderDialog.py:341
+msgid "Text copied to clipboard!"
+msgstr ""
+
+#: wxReaderDialog.py:343 wxReaderDialog.py:439
+msgid "Could not open clipboard."
+msgstr ""
+
+#: wxReaderDialog.py:356
+msgid "Extract Images"
+msgstr ""
+
+#: wxReaderDialog.py:373
+msgid "Detected Images:"
+msgstr ""
+
+#: wxReaderDialog.py:387
+msgid "Preview:"
+msgstr ""
+
+#: wxReaderDialog.py:392
+msgid "Copy"
+msgstr ""
+
+#: wxReaderDialog.py:393
+msgid "Save to..."
+msgstr ""
+
+#: wxReaderDialog.py:437
+msgid "Image copied to clipboard."
+msgstr ""
+
+#: wxReaderDialog.py:450
+msgid "Save Image"
+msgstr ""
+
+#: wxReaderDialog.py:457
+msgid "Saved to"
+msgstr ""
+
+#: wxReaderDialog.py:459 wxReaderDialog.py:1078
+msgid "Failed to save file"
+msgstr ""
+
+#: wxReaderDialog.py:464
+msgid "Search Document"
+msgstr ""
+
+#: wxReaderDialog.py:479
+msgid "Type text to search..."
+msgstr ""
+
+#: wxReaderDialog.py:481
+msgid "Find"
+msgstr ""
+
+#: wxReaderDialog.py:491
+msgid "Context Snippet"
+msgstr ""
+
+#: wxReaderDialog.py:496 wxReaderLibrary.py:511
+msgid "Ready"
+msgstr ""
+
+#: wxReaderDialog.py:516
+msgid "Searching..."
+msgstr ""
+
+#: wxReaderDialog.py:563
+msgid "Search complete. Found:"
+msgstr ""
+
+#: wxReaderDialog.py:585
+msgid "Margin:"
+msgstr ""
+
+#: wxReaderDialog.py:593
+msgid "Gap:"
+msgstr ""
+
+#: wxReaderDialog.py:641
+msgid "Current"
+msgstr ""
+
+#: wxReaderDialog.py:644 wxReaderDialog.py:1263
+msgid "New"
+msgstr ""
+
+#: wxReaderDialog.py:648
+msgid "Select Color"
+msgstr ""
+
+#: wxReaderDialog.py:805
+msgid "About"
+msgstr ""
+
+#: wxReaderDialog.py:831
+msgid "Version"
+msgstr ""
+
+#: wxReaderDialog.py:865
+msgid "Visit GitHub Repository"
+msgstr ""
+
+#: wxReaderDialog.py:890
+msgid "Recent Files"
+msgstr ""
+
+#: wxReaderDialog.py:906
+msgid "Search filename or path..."
+msgstr ""
+
+#: wxReaderDialog.py:914
+msgid "Filename"
+msgstr ""
+
+#: wxReaderDialog.py:915
+msgid "Location"
+msgstr ""
+
+#: wxReaderDialog.py:921
+msgid "Forget All"
+msgstr ""
+
+#: wxReaderDialog.py:922
+msgid "Forget Item"
+msgstr ""
+
+#: wxReaderDialog.py:923
+msgid "Open"
+msgstr ""
+
+#: wxReaderDialog.py:987
+msgid "File not found."
+msgstr ""
+
+#: wxReaderDialog.py:1005
+msgid "Clear all recent files history?"
+msgstr ""
+
+#: wxReaderDialog.py:1005
+msgid "Confirm Clear"
+msgstr ""
+
+#: wxReaderDialog.py:1018
+msgid "Password Editor"
+msgstr ""
+
+#: wxReaderDialog.py:1030
+msgid "Enter one password per line."
+msgstr ""
+
+#: wxReaderDialog.py:1031
+msgid "WARNING: Passwords are stored in PLAIN TEXT."
+msgstr ""
+
+#: wxReaderDialog.py:1067
+msgid "Failed to load file"
+msgstr ""
+
+#: wxReaderDialog.py:1083
+msgid "You have unsaved changes. Exit anyway?"
+msgstr ""
+
+#: wxReaderDialog.py:1092
+msgid "Shader Settings"
+msgstr ""
+
+#: wxReaderDialog.py:1230
+msgid "Effect Groups"
+msgstr ""
+
+#: wxReaderDialog.py:1250
+msgid "Saved Effect Groups"
+msgstr ""
+
+#: wxReaderDialog.py:1255
+msgid "Group:"
+msgstr ""
+
+#: wxReaderDialog.py:1262
+msgid "Load"
+msgstr ""
+
+#: wxReaderDialog.py:1265
+msgid "Save As..."
+msgstr ""
+
+#: wxReaderDialog.py:1266
+msgid "Rename..."
+msgstr ""
+
+#: wxReaderDialog.py:1267
+msgid "Delete"
+msgstr ""
+
+#: wxReaderDialog.py:1284
+msgid "Restore the current effect group when wxReader starts"
+msgstr ""
+
+#: wxReaderDialog.py:1304
+msgid "Effect Library"
+msgstr ""
+
+#: wxReaderDialog.py:1313
+msgid "Add Selected"
+msgstr ""
+
+#: wxReaderDialog.py:1333 wxReaderDialog.py:1548
+msgid "Current Effect Group"
+msgstr ""
+
+#: wxReaderDialog.py:1340
+msgid "#"
+msgstr ""
+
+#: wxReaderDialog.py:1341 wxReaderDialog.py:1347
+msgid "Enabled"
+msgstr ""
+
+#: wxReaderDialog.py:1342
+msgid "Effect"
+msgstr ""
+
+#: wxReaderDialog.py:1343
+msgid "uStrength"
+msgstr ""
+
+#: wxReaderDialog.py:1348
+msgid "Remove"
+msgstr ""
+
+#: wxReaderDialog.py:1349
+msgid "Move Up"
+msgstr ""
+
+#: wxReaderDialog.py:1350
+msgid "Move Down"
+msgstr ""
+
+#: wxReaderDialog.py:1372
+msgid "Selected Effect"
+msgstr ""
+
+#: wxReaderDialog.py:1599
+msgid "Some saved effects are unavailable:"
+msgstr ""
+
+#: wxReaderDialog.py:1606
+msgid "Enter an effect-group name:"
+msgstr ""
+
+#: wxReaderDialog.py:1617
+msgid "The group name cannot be empty."
+msgstr ""
+
+#: wxReaderDialog.py:1622
+msgid "The group name must be 80 characters or fewer."
+msgstr ""
+
+#: wxReaderDialog.py:1637
+msgid "Replace the existing effect group?"
+msgstr ""
+
+#: wxReaderDialog.py:1650 wxReaderDialog.py:1819
+msgid "Effect group saved."
+msgstr ""
+
+#: wxReaderDialog.py:1714
+msgid "Other"
+msgstr ""
+
+#: wxReaderDialog.py:1735 wxReaderDialog.py:1786
+msgid "On"
+msgstr ""
+
+#: wxReaderDialog.py:1825
 msgid "Save Effect Group"
 msgstr ""
 
-#: wxReaderDialog.py:1834
+#: wxReaderDialog.py:1835
 msgid "Rename Effect Group"
 msgstr ""
 
-#: wxReaderDialog.py:1844
+#: wxReaderDialog.py:1845
 msgid "Another effect group already uses that name."
 msgstr ""
 
-#: wxReaderDialog.py:1863
+#: wxReaderDialog.py:1864
 msgid "Delete this saved effect group?"
+msgstr ""
+
+#: wxReaderDialog.py:1973
+msgid "Reading Ruler Settings"
+msgstr ""
+
+#: wxReaderDialog.py:1978
+msgid "Ruler height (DIP)"
+msgstr ""
+
+#: wxReaderDialog.py:1979
+msgid "Cursor anchor from top (%)"
+msgstr ""
+
+#: wxReaderDialog.py:1980
+msgid "Dim amount (%)"
+msgstr ""
+
+#: wxReaderDialog.py:1988
+msgid ""
+"Keyboard:\n"
+"\n"
+"W/S move, Q/E jump to top/bottom.\n"
+"A/D decrease/increase Focus Band height."
+msgstr ""
+
+#: wxReaderDialog.py:1990
+msgid "Reset"
 msgstr ""
 
 #: wxReaderLibrary.py:456
@@ -784,68 +856,68 @@ msgstr ""
 msgid "Loading thumbnails..."
 msgstr ""
 
-#: wxReaderUpdater.py:49
+#: wxReaderUpdater.py:53
 msgid "Failed to check for updates."
 msgstr ""
 
-#: wxReaderUpdater.py:64
+#: wxReaderUpdater.py:68
 msgid "You are using the latest version."
 msgstr ""
 
-#: wxReaderUpdater.py:69
+#: wxReaderUpdater.py:73
 msgid "Update Available"
 msgstr ""
 
-#: wxReaderUpdater.py:83
+#: wxReaderUpdater.py:87
 msgid "A new version is available!"
 msgstr ""
 
-#: wxReaderUpdater.py:87
+#: wxReaderUpdater.py:91
 #, python-brace-format
 msgid "Current: v{current}  ➜  New: v{new}"
 msgstr ""
 
-#: wxReaderUpdater.py:96
+#: wxReaderUpdater.py:100
 msgid "Release Notes:"
 msgstr ""
 
-#: wxReaderUpdater.py:106
+#: wxReaderUpdater.py:110
 msgid "Ignore"
 msgstr ""
 
-#: wxReaderUpdater.py:107
+#: wxReaderUpdater.py:111
 msgid "View Release Page"
 msgstr ""
 
-#: wxReaderView.py:170
+#: wxReaderView.py:298
 msgid "Nav Up"
 msgstr ""
 
-#: wxReaderView.py:171
+#: wxReaderView.py:299
 msgid "Nav Down"
 msgstr ""
 
-#: wxReaderView.py:172
+#: wxReaderView.py:300
 msgid "Single P"
 msgstr ""
 
-#: wxReaderView.py:173
+#: wxReaderView.py:301
 msgid "Double P"
 msgstr ""
 
-#: wxReaderView.py:174
+#: wxReaderView.py:302
 msgid "Zoom In"
 msgstr ""
 
-#: wxReaderView.py:175
+#: wxReaderView.py:303
 msgid "Zoom Out"
 msgstr ""
 
-#: wxReaderView.py:176
+#: wxReaderView.py:304
 msgid "Fit Page"
 msgstr ""
 
-#: wxReaderView.py:177
+#: wxReaderView.py:305
 msgid "Fit Width"
 msgstr ""
 
