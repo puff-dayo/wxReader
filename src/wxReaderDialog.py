@@ -1966,3 +1966,37 @@ class EffectGroupDialog(wx.Dialog):
         self.lbl_strength.SetLabel(f"uStrength: {value:.2f}")
         self._refresh_list_row(idx)
         self._notify_change()
+
+
+class ReadingRulerDialog(wx.Dialog):
+    def __init__(self, parent, settings):
+        super().__init__(parent, title=_("Reading Ruler Settings"))
+        self.SetFont(get_app_font())
+        root = wx.BoxSizer(wx.VERTICAL)
+        self.controls = {}
+        for key, label, low, high, unit in (
+            ("height", _("Ruler height (DIP)"), 10, 600, ""),
+            ("anchor", _("Cursor anchor from top (%)"), 0, 100, "%"),
+            ("dim", _("Dim amount (%)"), 0, 100, "%"),
+        ):
+            root.Add(wx.StaticText(self, label=label), 0, wx.LEFT | wx.RIGHT | wx.TOP, 8)
+            slider = wx.Slider(self, value=settings[key], minValue=low, maxValue=high,
+                               style=wx.SL_HORIZONTAL | wx.SL_LABELS, size=(self.FromDIP(340), -1))
+            slider.SetName(label)
+            self.controls[key] = slider
+            root.Add(slider, 0, wx.EXPAND | wx.ALL, 8)
+        root.Add(wx.StaticText(self, label=_("Keyboard:\n\nW/S move, Q/E jump to top/bottom.\nA/D decrease/increase Focus Band height.")),
+                 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 8)
+        reset = wx.Button(self, label=_("Reset"))
+        reset.Bind(wx.EVT_BUTTON, self._reset)
+        root.Add(reset, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 8)
+        root.Add(self.CreateSeparatedButtonSizer(wx.OK | wx.CANCEL), 0, wx.EXPAND | wx.ALL, 12)
+        self.SetSizerAndFit(root)
+        self.CentreOnParent()
+
+    def _reset(self, evt):
+        for key, value in {"height": 76, "anchor": 50, "dim": 55}.items():
+            self.controls[key].SetValue(value)
+
+    def GetSettings(self):
+        return {key: control.GetValue() for key, control in self.controls.items()}

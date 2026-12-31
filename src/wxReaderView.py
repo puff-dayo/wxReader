@@ -63,6 +63,26 @@ MEMORY_PROFILES = {
 
 
 class PDFView(wx.ScrolledWindow):
+    RULER_OFF = "off"
+    RULER_BAND = "band"
+    RULER_CURTAIN = "curtain"
+
+    @staticmethod
+    def normalise_ruler_settings(settings):
+        settings = settings if isinstance(settings, dict) else {}
+        mode = settings.get("mode", "off")
+        if mode not in ("off", "band", "curtain"):
+            mode = "off"
+        def bounded(key, default, low, high):
+            try:
+                return max(low, min(high, int(settings.get(key, default))))
+            except (TypeError, ValueError, OverflowError):
+                return default
+        return {"mode": mode, "input": "keyboard" if settings.get("input") == "keyboard" else "mouse",
+                "height": bounded("height", 76, 10, 600),
+                "anchor": bounded("anchor", 50, 0, 100),
+                "dim": bounded("dim", 55, 0, 100)}
+
     MODE_SINGLE = "single"
     MODE_TWO = "two"
     MODE_FLOW = "flow"
@@ -84,6 +104,9 @@ class PDFView(wx.ScrolledWindow):
         self.SetBackgroundStyle(wx.BG_STYLE_PAINT)
         self.bgColor = wx.Colour(134, 180, 118)
         self.effects_enabled = False
+        self.ruler_settings = self.normalise_ruler_settings(None)
+        self._ruler_mouse_y = None
+        self._ruler_keyboard_fraction = 0.5
 
         self.main_frame = None
 
@@ -164,6 +187,111 @@ class PDFView(wx.ScrolledWindow):
         self.Bind(wx.EVT_LEFT_UP, self.on_left_up)
         self.Bind(wx.EVT_SCROLLWIN, self.on_scroll)
         self.Bind(wx.EVT_LEAVE_WINDOW, self.on_mouse_leave)
+        self.Bind(wx.EVT_ENTER_WINDOW, self._on_ruler_enter)
+
+    def set_reading_ruler(self, settings):
+        previous = self.ruler_settings
+        self.ruler_settings = self.normalise_ruler_settings(settings)
+        if previous["input"] != "keyboard" and self.ruler_settings["input"] == "keyboard":
+            _, h = self.GetClientSize()
+            pos = self.ScreenToClient(wx.GetMousePosition())
+            w, _ = self.GetClientSize()
+            if h > 0 and 0 <= pos.x < w and 0 <= pos.y < h:
+                self._ruler_keyboard_fraction = pos.y / h
+        self._ruler_mouse_y = None
+        self.Refresh(False)
+
+    def _on_ruler_enter(self, evt):
+        self._update_ruler_mouse(evt.GetPosition())
+        evt.Skip()
+
+    def _update_ruler_mouse(self, pos):
+        if self.ruler_settings["mode"] == self.RULER_OFF or self.ruler_settings["input"] == "keyboard":
+            return
+        w, h = self.GetClientSize()
+        y = pos.y if 0 <= pos.x < w and 0 <= pos.y < h else None
+        if y != self._ruler_mouse_y:
+            self._ruler_mouse_y = y
+            self.Refresh(False)
+
+    def _ruler_keyboard_limits(self, h):
+        settings = self.ruler_settings
+        if settings["mode"] != self.RULER_BAND:
+            return 0.0, float(h)
+        height = min(h, max(1, self.FromDIP(settings["height"])))
+        anchor = settings["anchor"] / 100
+        return height * anchor, h - height * (1 - anchor)
+
+    def _ruler_keyboard_y(self, h):
+        low, high = self._ruler_keyboard_limits(h)
+        return max(low, min(high, self._ruler_keyboard_fraction * h))
+
+    def _handle_ruler_key(self, evt):
+        settings = self.ruler_settings
+        if (settings["mode"] == self.RULER_OFF or settings["input"] != "keyboard"
+                or evt.HasModifiers() or evt.ShiftDown() or self._radial_visible
+                or not self.content_provider or not self.content_provider.is_valid):
+            return False
+        key = evt.GetKeyCode()
+        if ord('a') <= key <= ord('z'):
+            key -= 32
+        if key not in map(ord, "WSQEAD"):
+            return False
+        if key in (ord('A'), ord('D')) and settings["mode"] != self.RULER_BAND:
+            return False
+        _, h = self.GetClientSize()
+        if h <= 0:
+            return False
+        y = self._ruler_keyboard_y(h)
+        if key in (ord('A'), ord('D')):
+            height = max(10, min(600, settings["height"] + (8 if key == ord('D') else -8)))
+            if self.main_frame:
+                self.main_frame._set_ruler_keyboard_height(height)
+            else:
+                settings["height"] = height
+        low, high = self._ruler_keyboard_limits(h)
+        step = max(1, self.FromDIP(16))
+        if key == ord('W'):
+            y -= step
+        elif key == ord('S'):
+            y += step
+        elif key == ord('Q'):
+            y = low
+        elif key == ord('E'):
+            y = high
+        self._ruler_keyboard_fraction = max(low, min(high, y)) / h
+        self.Refresh(False)
+        return True
+
+    def _draw_reading_ruler(self, gc):
+        settings = self.ruler_settings
+        if settings["mode"] == self.RULER_OFF or not settings["dim"]:
+            return
+        w, h = self.GetClientSize()
+        if w <= 0 or h <= 0:
+            return
+        keyboard = settings["input"] == "keyboard"
+        if keyboard:
+            y = self._ruler_keyboard_y(h)
+        else:
+            pos = self.ScreenToClient(wx.GetMousePosition())
+            if not (0 <= pos.x < w and 0 <= pos.y < h):
+                return
+            y = pos.y
+        if settings["mode"] == self.RULER_BAND:
+            height = max(1, self.FromDIP(settings["height"]))
+            if keyboard:
+                height = min(h, height)
+            top = max(0, y - height * settings["anchor"] / 100)
+            bottom = min(h, y + height * (100 - settings["anchor"]) / 100)
+        else:
+            top, bottom = 0, y
+        gc.SetPen(wx.TRANSPARENT_PEN)
+        gc.SetBrush(wx.Brush(wx.Colour(0, 0, 0, round(255 * settings["dim"] / 100))))
+        if top > 0:
+            gc.DrawRectangle(0, 0, w, top)
+        if bottom < h:
+            gc.DrawRectangle(0, bottom, w, h - bottom)
 
     def _build_radial_items(self):
         return [
@@ -1210,10 +1338,16 @@ class PDFView(wx.ScrolledWindow):
             except Exception as e:
                 print(f"Paint error: {e}")
 
-        if self._radial_visible:
+        ruler_active = (self.content_provider and self.content_provider.is_valid
+                        and self.ruler_settings["mode"] != self.RULER_OFF)
+        if ruler_active or self._radial_visible:
             gc = wx.GraphicsContext.Create(dc)
             if gc:
-                self._draw_radial_menu(gc)
+                if ruler_active:
+                    self._draw_reading_ruler(gc)
+                if self._radial_visible:
+                    self._draw_radial_menu(gc)
+                del gc
 
     def on_scroll(self, evt):
         evt.Skip()
@@ -1312,12 +1446,17 @@ class PDFView(wx.ScrolledWindow):
                 action()
 
     def on_mouse_leave(self, evt):
+        if (self.ruler_settings["mode"] != self.RULER_OFF
+                and self.ruler_settings["input"] == "mouse"):
+            self._ruler_mouse_y = None
+            self.Refresh(False)
         if self._radial_visible:
             self._radial_hover_index = -1
             self.Refresh(False)
         evt.Skip()
 
     def on_mouse_move(self, evt: wx.MouseEvent):
+        self._update_ruler_mouse(evt.GetPosition())
         if self._right_down and self._radial_visible:
             self._update_radial_hover(evt.GetPosition())
             self.Refresh(False)
@@ -1354,6 +1493,8 @@ class PDFView(wx.ScrolledWindow):
             self.Refresh(False)
 
     def on_char_hook(self, evt: wx.KeyEvent):
+        if self._handle_ruler_key(evt):
+            return
         if not self.content_provider:
             evt.Skip()
             return
@@ -1407,6 +1548,7 @@ class PDFView(wx.ScrolledWindow):
             evt.Skip()
             return
 
+        self.SetFocus()
         self._left_down = True
         self._left_dragged = False
         self._begin_pan(evt, "left")

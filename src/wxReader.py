@@ -36,7 +36,7 @@ from wxReaderConfigUtil import load_config, save_config, update_recent, app_dir
 from wxReaderDialog import (TOCDialog, TextExtractionDialog, SearchDialog, ImageExtractionDialog, SetMarginGapDialog,
                             ModernColorDialog, AboutDialog, RecentFilesDialog, PswdManagerDialog, KeymapDialog,
                             FilterSettingsDialog,
-                            EffectGroupDialog)
+                            EffectGroupDialog, ReadingRulerDialog)
 from wxReaderGlUtil import GLFilterTool, EffectStage
 from wxReaderLibrary import LibraryFrame
 from wxReaderManual import ManualDialog
@@ -404,6 +404,7 @@ class MainFrame(wx.Frame):
 
         # Initialize state
         self.quality_preference = 1
+        self.reading_ruler = PDFView.normalise_ruler_settings(cfg.get("reading_ruler"))
 
         self.memory_profile_name = cfg.get("memory_profile", "default")
         if self.memory_profile_name not in MEMORY_PROFILES:
@@ -718,6 +719,7 @@ class MainFrame(wx.Frame):
 
         view = PDFView(self.notebook)
         view.main_frame = self
+        view.set_reading_ruler(self.reading_ruler)
         if hasattr(self, "gl_filters"):
             chain = getattr(self.gl_filters, "effect_chain", [])
             view.effects_enabled = any(stage.enabled for stage in chain)
@@ -774,6 +776,43 @@ class MainFrame(wx.Frame):
                 self.view.Refresh(eraseBackground=False)
             self.view.SetFocus()
         evt.Skip()
+
+    def _apply_reading_ruler(self):
+        for view in self._iter_reader_views():
+            view.set_reading_ruler(self.reading_ruler)
+        cfg = load_config()
+        cfg["reading_ruler"] = dict(self.reading_ruler)
+        if not save_config(cfg):
+            print("[WARN] Failed to save reading ruler settings.")
+
+    def _on_ruler_mode(self, evt, mode):
+        self.reading_ruler["mode"] = mode
+        self._apply_reading_ruler()
+        if self.view:
+            self.view.SetFocus()
+
+    def _on_ruler_input(self, evt, input_mode):
+        self.reading_ruler["input"] = input_mode
+        self._apply_reading_ruler()
+        if self.view:
+            self.view.SetFocus()
+
+    def _set_ruler_keyboard_height(self, height):
+        if height == self.reading_ruler["height"]:
+            return
+        self.reading_ruler["height"] = height
+        for view in self._iter_reader_views():
+            view.set_reading_ruler(self.reading_ruler)
+
+    def _on_ruler_settings(self, evt):
+        dlg = ReadingRulerDialog(self, self.reading_ruler)
+        try:
+            msw_set_theme(dlg)
+            if dlg.ShowModal() == wx.ID_OK:
+                self.reading_ruler.update(dlg.GetSettings())
+                self._apply_reading_ruler()
+        finally:
+            dlg.Destroy()
 
     def _build_menus(self):
         old_mb = self.GetMenuBar()
@@ -1072,6 +1111,29 @@ class MainFrame(wx.Frame):
         _add_item(m_process, self.id_effect_group, _("Use Effect Group..."))
 
         self.menubar.Append(m_process, _("&Process"))
+
+        # --- Accessibility ---
+        m_accessibility = wx.Menu()
+        self.ruler_menu_items = {}
+        for mode, label in ((PDFView.RULER_OFF, _("Off")),
+                            (PDFView.RULER_BAND, _("Focus Band")),
+                            (PDFView.RULER_CURTAIN, _("Focus Curtain"))):
+            item = m_accessibility.AppendRadioItem(wx.ID_ANY, label)
+            self.ruler_menu_items[mode] = item
+            self.Bind(wx.EVT_MENU, functools.partial(self._on_ruler_mode, mode=mode), item)
+        self.ruler_menu_items[self.reading_ruler["mode"]].Check(True)
+        m_accessibility.AppendSeparator()
+        self.ruler_input_items = {}
+        for input_mode, label in (("mouse", _("Mouse Control")),
+                                  ("keyboard", _("Keyboard Control"))):
+            item = m_accessibility.AppendRadioItem(wx.ID_ANY, label)
+            self.ruler_input_items[input_mode] = item
+            self.Bind(wx.EVT_MENU, functools.partial(self._on_ruler_input, input_mode=input_mode), item)
+        self.ruler_input_items[self.reading_ruler["input"]].Check(True)
+        m_accessibility.AppendSeparator()
+        item = m_accessibility.Append(wx.ID_ANY, _("Help and Settings..."))
+        self.Bind(wx.EVT_MENU, self._on_ruler_settings, item)
+        self.menubar.Append(m_accessibility, _("&Accessibility"))
 
         # --- Help ---
         m_help = wx.Menu()
@@ -2739,6 +2801,7 @@ class MainFrame(wx.Frame):
                 "reopen_last_files": self.reopen_last_files,
                 "memory_profile": self.memory_profile_name,
                 "effect_group_state": self._effect_group_state_payload(),
+                "reading_ruler": dict(self.reading_ruler),
                 "epub_comic_mode": self.epub_comic_mode,
             }
             cfg.update(current_cfg)
