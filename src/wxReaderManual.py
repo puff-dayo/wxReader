@@ -50,6 +50,7 @@ MANUAL_TREE = [
                 <tr><td>Show/Hide Sidebar</td><td>F9</td></tr>
                 <tr><td>Switch Sidebar Tab</td><td>F8</td></tr>
                 <tr><td>Full Screen</td><td>F11</td></tr>
+                <tr><td>Pop up menu when fullscreen</td><td>L_Alt/R_Alt</td></tr>
                 <tr><td colspan="2"><b>Changing Views</b></td></tr>
                 <tr><td>Single Page</td><td>Ctrl + 1</td></tr>
                 <tr><td>Two Pages</td><td>Ctrl + 2</td></tr>
@@ -290,6 +291,7 @@ MANUAL_TREE_ZHSG = [
                 <tr><td>显示/隐藏侧边栏</td><td>F9</td></tr>
                 <tr><td>切换侧边栏选项卡</td><td>F8</td></tr>
                 <tr><td>全屏</td><td>F11</td></tr>
+                <tr><td>全屏时弹出菜单</td><td>L_Alt/R_Alt</td></tr>
                 <tr><td colspan="2"><b>更改视图</b></td></tr>
                 <tr><td>单页</td><td>Ctrl + 1</td></tr>
                 <tr><td>双页</td><td>Ctrl + 2</td></tr>
@@ -530,6 +532,7 @@ MANUAL_TREE_ZHTW = [
                 <tr><td>顯示/隱藏側邊欄</td><td>F9</td></tr>
                 <tr><td>切換側邊欄分頁</td><td>F8</td></tr>
                 <tr><td>全螢幕</td><td>F11</td></tr>
+                <tr><td>全螢幕時彈出選單</td><td>L_Alt/R_Alt</td></tr>
                 <tr><td colspan="2"><b>變更檢視</b></td></tr>
                 <tr><td>單頁</td><td>Ctrl + 1</td></tr>
                 <tr><td>雙頁</td><td>Ctrl + 2</td></tr>
@@ -770,6 +773,7 @@ MANUAL_TREE_JAJP = [
                 <tr><td>サイドバーの表示/非表示</td><td>F9</td></tr>
                 <tr><td>サイドバーのタブを切り替える</td><td>F8</td></tr>
                 <tr><td>全画面表示</td><td>F11</td></tr>
+                <tr><td>全画面表示時にメニューを表示</td><td>L_Alt/R_Alt</td></tr>
                 <tr><td colspan="2"><b>表示を切り替える</b></td></tr>
                 <tr><td>単ページ</td><td>Ctrl + 1</td></tr>
                 <tr><td>見開き</td><td>Ctrl + 2</td></tr>
