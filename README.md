@@ -2,7 +2,7 @@
 
 **wxReader** is a reader for **ZIP comics, ZIP manga, PDF**, and maybe more. Built with wxPython, PyMuPDF, OpenGL, libvips, and Python. It is distributed as a portable Windows app (Linux version is currently unmaintained).
 
-For a comfortable reading experience, it provides a mouse shortcut wheel (on holding mouse right button and drag), optional multi-tab reading, blank-page padding for proper two-page spreads, dark mode, password book for zip files with a password, and a custom page effect renderer with user-defined and preloaded GLSL fragment shaders.
+For a comfortable reading experience, it provides a mouse shortcut wheel (on holding mouse right button and drag), optional multi-tab reading, blank-page padding for proper two-page spreads, dark mode, a reading ruler for accessibility, password book for zip files with a password, and a custom page effect renderer with user-defined and preloaded GLSL fragment shaders.
 
 **wxReaderVoiceCtrl** is a hands-free external controller app for wxReader, recognizing voice command offline by vosk and pyaudio. GUI is built with wxPython. **wxReaderEyeTrackCtrl** is a hands-free external controller app for wxReader, recognizing eye movement and blinking gesture offline by [EyeTrax](https://doi.org/10.5281/zenodo.17188537) through a webcam.
 
@@ -31,7 +31,7 @@ Build/run from source: see below.
    2. [wxReaderVoiceCtrl](https://github.com/puff-dayo/wxReader/releases/download/v1.3.6/wxReaderVoiceCtrl_msvc_avx2_x64.zip)
    3. [wxReaderEyeTrackCtrl](https://github.com/puff-dayo/wxReader/releases/download/v1.3.6/wxReaderEyeTrackCtrl_pyi_x64.zip)
 
-3. Upgrade from older versions: simply copy the `wxReader.cfg` and `pswd.txt` files containing all user settings to the folder of a new version. You (probably) can also just unzip and overwrite existing files in the old folder between minor versions, but NOT from major versions like v1.6 to v2.0.
+3. Upgrade from older portable versions: simply copy the `wxReader.cfg` and `pswd.txt` files containing all user settings to the folder of a new version. You (probably) can also just unzip and overwrite existing files in the old folder between minor versions, but NOT from major versions like v1.6 to v2.0.
 
 ### Linux (unmaintained)
 
