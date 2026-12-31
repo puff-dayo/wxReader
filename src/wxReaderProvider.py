@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import unquote
 
-from src.wxReaderConfigUtil import app_dir
+from wxReaderConfigUtil import app_dir
 from wxReaderString import IMAGE_EXTENSIONS
 
 

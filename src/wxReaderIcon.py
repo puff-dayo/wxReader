@@ -5,7 +5,7 @@ from functools import lru_cache
 import pywinstyles
 import wx
 
-from src.wxReaderConfigUtil import app_dir
+from wxReaderConfigUtil import app_dir
 
 
 @lru_cache(maxsize=1)
