@@ -8,7 +8,6 @@ uv --project . run python -m PyInstaller ^
   --name wxReader ^
   --distpath build ^
   --workpath build\pyinstaller-temp ^
-  --console ^
   --icon ".\src\icon.png" ^
   --hidden-import wx._xml ^
   --collect-data pymupdf ^
