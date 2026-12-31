@@ -115,8 +115,7 @@ jobs:
             --name wxReader ^
             --distpath build ^
             --workpath build\pyinstaller-temp ^
-            --console ^
-            --hide-console hide-early ^
+            --windowed ^
             --icon ".\src\icon.png" ^
             --hidden-import wx._xml ^
             --collect-data pymupdf ^
