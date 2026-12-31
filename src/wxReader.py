@@ -17,8 +17,8 @@ import ctypes
 
 try:
     ctypes.windll.user32.SetProcessDpiAwarenessContext(ctypes.c_void_p(-4))
-except Exception:
-    print(Exception)
+except Exception as e:
+    print(f"[WARN] SetProcessDpiAwarenessContext failed: {e}")
 
 import copy
 import functools
