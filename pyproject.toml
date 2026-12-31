@@ -7,13 +7,13 @@ dependencies = [
     "babel==2.18.0",
     "imageio>=2.38.1",
     "numpy>=2.5.4",
-    "py7zr>=1.1.4",
+    "py7zr>=1.1.5",
     "pymupdf>=2.0",
-    "pyopengl>=3.1.10",
+    "pyopengl>=4.0.0",
     "pyvips==3.1.1",
     "pywinstyles>=1.8",
     "pyzipper>=0.4.0",
-    "wxpython>=4.3.2",
+    "wxpython>=4.4.0",
     "pillow>=13.0.0",
 ]
 
