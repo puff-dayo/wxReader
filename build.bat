@@ -12,7 +12,7 @@ uv --project . run python -m PyInstaller ^
   --icon ".\src\icon.png" ^
   --hidden-import wx._xml ^
   --collect-data pymupdf ^
-  --hide-console hide-early ^
+  --windowed ^
   --exclude-module onnxruntime ^
   --add-data ".\src\icon.png:." ^
   --add-data ".\src\filters:filters" ^

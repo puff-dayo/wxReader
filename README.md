@@ -82,4 +82,8 @@ Message files are extracted with [pybabel](https://github.com/python-babel/babel
 
 ## How to ... in wxReader
 
-Check the `Menubar -> Info -> Help Topic` manual of wxReader.
+### Enable logging
+
+Set `$env:WXREADER_LOG = "1"` before launching, then check `wxr_log.txt`.
+
+For more info, check the `Menubar -> Info -> Help Topic` manual of wxReader.

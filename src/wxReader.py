@@ -1,5 +1,18 @@
 from __future__ import annotations
 
+import logging
+import os
+import sys
+from pathlib import Path
+
+if os.environ.get("WXREADER_LOG") == "1":
+    if getattr(sys, "frozen", False):
+        app_dir = Path(sys.executable).resolve().parent
+        log_path = app_dir / "wxr_log.txt"
+        log_file = open(log_path, "a", encoding="utf-8", buffering=1)
+        sys.stdout = log_file
+        sys.stderr = log_file
+        logging.basicConfig(stream=log_file, level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 import ctypes
 
 try:
@@ -10,7 +23,7 @@ except Exception:
 import copy
 import functools
 import io
-import os
+
 import random
 import threading
 
