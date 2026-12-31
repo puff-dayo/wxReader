@@ -6,7 +6,7 @@ import urllib.request
 import webbrowser
 import threading
 
-from src.wxReaderConfigUtil import app_dir
+from wxReaderConfigUtil import app_dir
 from wxReaderToast import show_toast
 from wxReaderString import APP_VERSION, GITHUB_REPO_OWNER, GITHUB_REPO_NAME
 from wxReaderIcon import get_app_font, msw_set_theme, get_app_icon
@@ -34,12 +34,15 @@ class UpdateChecker:
             with urllib.request.urlopen(req, timeout=6) as response:
                 data = json.loads(response.read().decode())
 
-            tag_name = data.get("tag_name", "").lstrip("v")
+            tag_name = data.get("tag_name", "").lstrip("vV")
             html_url = data.get("html_url", "")
             body = data.get("body", "")
 
             remote_ver_tuple = self._parse_version(tag_name)
             local_ver_tuple = self._parse_version(self.current_ver)
+            max_len = max(len(remote_ver_tuple), len(local_ver_tuple))
+            remote_ver_tuple += (0,) * (max_len - len(remote_ver_tuple))
+            local_ver_tuple += (0,) * (max_len - len(local_ver_tuple))
 
             if remote_ver_tuple > local_ver_tuple:
                 wx.CallAfter(self._show_update_dialog, tag_name, html_url, body)
@@ -54,7 +57,7 @@ class UpdateChecker:
 
     def _parse_version(self, version_str):
         try:
-            clean_ver = version_str.split('-')[0]
+            clean_ver = str(version_str).strip().lstrip("vV").split('-')[0]
             return tuple(map(int, clean_ver.split('.')))
         except ValueError:
             return (0, 0, 0)
@@ -123,5 +126,6 @@ class NewVersionDialog(wx.Dialog):
         self.CenterOnParent()
 
     def on_download(self, evt):
-        webbrowser.open(self.url)
+        if isinstance(self.url, str) and self.url.startswith(("https://", "http://")):
+            webbrowser.open(self.url)
         self.EndModal(wx.ID_OK)

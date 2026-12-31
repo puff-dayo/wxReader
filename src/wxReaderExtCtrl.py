@@ -29,6 +29,7 @@ class ControlServer:
 
     @staticmethod
     def _generate_secure_token(length=6):
+        length = max(3, int(length))
         lowercase = string.ascii_lowercase
         uppercase = string.ascii_uppercase
         special = "!@#$%^&*()_+"
@@ -100,13 +101,13 @@ class ControlServer:
                     if "|" in msg:
                         token_received, cmd = msg.split("|", 1)
 
-                        if token_received == self.token:
+                        if secrets.compare_digest(token_received, self.token):
                             if cmd == "NEXT":
                                 wx.CallAfter(self.on_next)
                             elif cmd == "PREV":
                                 wx.CallAfter(self.on_prev)
                         else:
-                            print(f"[wxReader ExtCtrl] Invalid Token received: {token_received}")
+                            print("[wxReader ExtCtrl] Invalid token received.")
 
                 except socket.timeout:
                     continue

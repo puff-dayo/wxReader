@@ -17,8 +17,44 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import unquote
 
-from src.wxReaderConfigUtil import app_dir
+from wxReaderConfigUtil import app_dir
 from wxReaderString import IMAGE_EXTENSIONS
+
+_password_cache_sig: tuple[str, int, int] | None = None
+_password_cache_values: list[str] = []
+_password_cache_lock = threading.Lock()
+
+
+def _load_passwords() -> list[str]:
+    """Load passwords from pswd.txt, auto-reloading whenever the file changes."""
+    global _password_cache_sig, _password_cache_values
+    password_file = os.path.join(app_dir(), 'pswd.txt')
+    with _password_cache_lock:
+        try:
+            st = os.stat(password_file)
+            sig = (password_file, st.st_mtime_ns, st.st_size)
+        except OSError:
+            _password_cache_sig = None
+            _password_cache_values = []
+            return []
+
+        if sig == _password_cache_sig:
+            return list(_password_cache_values)
+
+        loaded: list[str] = []
+        try:
+            with open(password_file, 'r', encoding='utf-8') as f:
+                for line in f:
+                    pwd = line.strip()
+                    if pwd:
+                        loaded.append(pwd)
+        except Exception as e:
+            print(f"[ERROR] failed to load password file: {e}")
+            return []
+
+        _password_cache_sig = sig
+        _password_cache_values = loaded
+        return list(loaded)
 
 
 def _natural_sort_key(s: str):
@@ -227,10 +263,9 @@ class PdfContentProvider(ContentProvider):
 
 
 class ArchiveContentProvider(ContentProvider):
-    _cached_passwords = None
-
     def __init__(self, path: str):
         super().__init__(path)
+        self._lock = threading.RLock()
 
         self.zip_file = pyzipper.AESZipFile(self.path, 'r')
         try:
@@ -248,24 +283,9 @@ class ArchiveContentProvider(ContentProvider):
             try:
                 self.zip_file.read(test_file)
             except (RuntimeError, pyzipper.BadZipFile):
-                if ArchiveContentProvider._cached_passwords is None:
-                    ArchiveContentProvider._cached_passwords = []
-                    password_file = os.path.join(app_dir(), 'pswd.txt')
-                    if os.path.exists(password_file):
-                        try:
-                            with open(password_file, 'r', encoding='utf-8') as f:
-                                for line in f:
-                                    pwd = line.strip().encode('utf-8')
-                                    if pwd:
-                                        ArchiveContentProvider._cached_passwords.append(pwd)
-                        except Exception as e:
-                            print(f"[ERROR] failed to load password file: {e}")
-                    else:
-                        print("pswd.txt not found.")
-
-                for pwd in ArchiveContentProvider._cached_passwords:
+                for pwd_str in _load_passwords():
                     try:
-                        self.zip_file.setpassword(pwd)
+                        self.zip_file.setpassword(pwd_str.encode('utf-8'))
                         self.zip_file.read(test_file)
                         break
                     except (RuntimeError, pyzipper.BadZipFile):
@@ -292,6 +312,14 @@ class ArchiveContentProvider(ContentProvider):
 
             if image.interpretation != 'srgb':
                 image = image.colourspace('srgb')
+
+            if image.bands == 1:
+                image = image.bandjoin([image, image])
+            elif image.bands > 3:
+                image = image.extract_band(0, n=3)
+
+            if image.format != 'uchar':
+                image = image.cast('uchar')
 
             return image
         except pyvips.Error as e:
@@ -329,47 +357,50 @@ class ArchiveContentProvider(ContentProvider):
             return None
 
     def _load_original_image(self, page_index: int) -> pyvips.Image | None:
-        if page_index in self._img_cache:
-            return self._img_cache[page_index]
+        with self._lock:
+            if page_index in self._img_cache:
+                return self._img_cache[page_index]
 
-        if not (0 <= page_index < self.page_count):
-            return None
-
-        image_name = self.image_list[page_index]
-        try:
-            image_data = self.zip_file.read(image_name)
-            img = self._data_to_vips_image(image_data)
-
-            if img is None:
+            if not self.zip_file or not (0 <= page_index < self.page_count):
                 return None
 
-            if len(self._img_cache) >= self._img_cache_limit:
-                first_key = next(iter(self._img_cache.keys()))
-                del self._img_cache[first_key]
+            image_name = self.image_list[page_index]
+            try:
+                image_data = self.zip_file.read(image_name)
+                img = self._data_to_vips_image(image_data)
 
-            self._img_cache[page_index] = img
-            return img
-        except Exception as e:
-            print(f"[ERROR] Failed to load image {image_name}: {e}")
-            return None
+                if img is None:
+                    return None
+
+                if len(self._img_cache) >= self._img_cache_limit:
+                    first_key = next(iter(self._img_cache.keys()))
+                    del self._img_cache[first_key]
+
+                self._img_cache[page_index] = img
+                return img
+            except Exception as e:
+                print(f"[ERROR] Failed to load image {image_name}: {e}")
+                return None
 
     @property
     def is_valid(self) -> bool:
         return self.zip_file is not None
 
     def set_memory_profile(self, profile: dict):
-        self._img_cache_limit = int(profile.get("source_image_cache_pages", 32))
+        with self._lock:
+            self._img_cache_limit = int(profile.get("source_image_cache_pages", 32))
 
-        while len(self._img_cache) > self._img_cache_limit:
-            first_key = next(iter(self._img_cache.keys()))
-            del self._img_cache[first_key]
+            while len(self._img_cache) > self._img_cache_limit:
+                first_key = next(iter(self._img_cache.keys()))
+                del self._img_cache[first_key]
 
     def close(self):
-        self._img_cache.clear()
-        self._size_cache.clear()
-        if self.zip_file:
-            self.zip_file.close()
-        self.zip_file = None
+        with self._lock:
+            self._img_cache.clear()
+            self._size_cache.clear()
+            if self.zip_file:
+                self.zip_file.close()
+            self.zip_file = None
 
     @property
     def page_count(self) -> int:
@@ -380,47 +411,49 @@ class ArchiveContentProvider(ContentProvider):
         return False
 
     def get_page_size(self, page_index: int) -> tuple[float, float]:
-        if page_index in self._size_cache:
-            return self._size_cache[page_index]
+        with self._lock:
+            if page_index in self._size_cache:
+                return self._size_cache[page_index]
 
-        if not (0 <= page_index < self.page_count):
-            return (1, 1)
+            if not self.zip_file or not (0 <= page_index < self.page_count):
+                return (1, 1)
 
-        try:
-            image_name = self.image_list[page_index]
-            image_data = self.zip_file.read(image_name)
-            with pyvips.Image.new_from_buffer(image_data, "") as vips_img:
-                size = (vips_img.width, vips_img.height)
+            try:
+                image_name = self.image_list[page_index]
+                image_data = self.zip_file.read(image_name)
+                with pyvips.Image.new_from_buffer(image_data, "") as vips_img:
+                    size = (vips_img.width, vips_img.height)
 
-            self._size_cache[page_index] = size
-            return size
-        except Exception as e:
-            print(f"[ERROR] pyvips failed to get page size: {e}")
-            return (1, 1)
+                self._size_cache[page_index] = size
+                return size
+            except Exception as e:
+                print(f"[ERROR] pyvips failed to get page size: {e}")
+                return (1, 1)
 
     def get_page_images(self, page_index: int) -> list[dict]:
-        if not self.is_valid or not (0 <= page_index < self.page_count):
-            return []
+        with self._lock:
+            if not self.is_valid or not (0 <= page_index < self.page_count):
+                return []
 
-        try:
-            image_name = self.image_list[page_index]
-            image_data = self.zip_file.read(image_name)
-
-            width, height = 0, 0
             try:
-                with pyvips.Image.new_from_buffer(image_data, "") as vips_img:
-                    width, height = vips_img.width, vips_img.height
-            except Exception as e:
-                print(f"[ERROR] pyvips failed to read image data for metadata: {e}")
+                image_name = self.image_list[page_index]
+                image_data = self.zip_file.read(image_name)
 
-            return [{
-                "bytes": image_data,
-                "ext": os.path.splitext(image_name)[1].lstrip('.'),
-                "width": width, "height": height
-            }]
-        except Exception as e:
-            print(f"[ERROR] failed to read page: {e}")
-            return []
+                width, height = 0, 0
+                try:
+                    with pyvips.Image.new_from_buffer(image_data, "") as vips_img:
+                        width, height = vips_img.width, vips_img.height
+                except Exception as e:
+                    print(f"[ERROR] pyvips failed to read image data for metadata: {e}")
+
+                return [{
+                    "bytes": image_data,
+                    "ext": os.path.splitext(image_name)[1].lstrip('.'),
+                    "width": width, "height": height
+                }]
+            except Exception as e:
+                print(f"[ERROR] failed to read page: {e}")
+                return []
 
     def render_page_to_bitmap(self, page_index: int, zoom: float) -> wx.Bitmap:
         src_vips = self._load_original_image(page_index)
@@ -455,24 +488,25 @@ class ArchiveContentProvider(ContentProvider):
             return wx.Bitmap(1, 1)
 
     def get_thumbnail(self, thumb_width: int, thumb_height: int) -> tuple[int, int, bytes] | None:
-        if not self.is_valid or self.page_count == 0:
-            return None
-
-        try:
-            first_image_name = self.image_list[0]
-            image_data = self.zip_file.read(first_image_name)
-
-            vips_img = self._data_to_vips_image(image_data)
-            if not vips_img:
+        with self._lock:
+            if not self.is_valid or self.page_count == 0:
                 return None
 
-            thumb = vips_img.thumbnail_image(thumb_width, height=thumb_height, crop='centre')
+            try:
+                first_image_name = self.image_list[0]
+                image_data = self.zip_file.read(first_image_name)
 
-            return thumb.width, thumb.height, thumb.write_to_memory()
+                vips_img = self._data_to_vips_image(image_data)
+                if not vips_img:
+                    return None
 
-        except Exception as e:
-            print(f"[ERROR] pyvips failed to get thumbnail for {self.path}: {e}")
-            return None
+                thumb = vips_img.thumbnail_image(thumb_width, height=thumb_height, crop='centre')
+
+                return thumb.width, thumb.height, thumb.write_to_memory()
+
+            except Exception as e:
+                print(f"[ERROR] pyvips failed to get thumbnail for {self.path}: {e}")
+                return None
 
 
 class _EpubHtmlImageParser(HTMLParser):
@@ -515,6 +549,7 @@ class EpubComicContentProvider(ArchiveContentProvider):
 
     def __init__(self, path: str):
         ContentProvider.__init__(self, path)
+        self._lock = threading.RLock()
 
         self.zip_file = None
         self.image_list: list[str] = []
@@ -532,8 +567,8 @@ class EpubComicContentProvider(ArchiveContentProvider):
             if self.zip_file:
                 try:
                     self.zip_file.close()
-                except Exception:
-                    print(Exception)
+                except Exception as close_err:
+                    print(f"[ERROR] failed to close EPUB zip: {close_err}")
             self.zip_file = None
             self._zip_names = set()
             self.image_list = []
@@ -686,10 +721,9 @@ class EpubComicContentProvider(ArchiveContentProvider):
 
 
 class SevenZipContentProvider(ContentProvider):
-    _cached_passwords = None
-
     def __init__(self, path: str):
         super().__init__(path)
+        self._lock = threading.RLock()
 
         self.sz_file = None
         self._password = None
@@ -731,28 +765,14 @@ class SevenZipContentProvider(ContentProvider):
                     pass
                 self.sz_file = None
 
-                if SevenZipContentProvider._cached_passwords is None:
-                    SevenZipContentProvider._cached_passwords = []
-
-                    password_file = os.path.join(app_dir(), 'pswd.txt')
-                    if os.path.exists(password_file):
-                        try:
-                            with open(password_file, 'r', encoding='utf-8') as f:
-                                for line in f:
-                                    pwd = line.strip()
-                                    if pwd:
-                                        SevenZipContentProvider._cached_passwords.append(pwd)
-                        except Exception as e:
-                            print(f"[ERROR] failed to load password file: {e}")
-
-                for pwd in SevenZipContentProvider._cached_passwords:
+                for pwd in _load_passwords():
                     try:
                         self.sz_file = _open_with_password(pwd)
                         self._read_file(test_file)
                         self._password = pwd
                         break
                     except Exception as e:
-                        print(f"[ERROR] 7z password failed ({pwd}): {e}")
+                        print(f"[ERROR] 7z password failed: {e}")
                         try:
                             if self.sz_file:
                                 self.sz_file.close()
@@ -767,70 +787,71 @@ class SevenZipContentProvider(ContentProvider):
         self.high_quality_render = 0
 
     def _read_file(self, name: str) -> bytes:
-        if not self.sz_file:
-            raise RuntimeError("7z not opened")
+        with self._lock:
+            if not self.sz_file:
+                raise RuntimeError("7z not opened")
 
-        if hasattr(self.sz_file, "read"):
-            data_map = self.sz_file.read([name])
-            v = data_map.get(name)
-            if v is None:
+            if hasattr(self.sz_file, "read"):
+                data_map = self.sz_file.read([name])
+                v = data_map.get(name)
+                if v is None:
+                    raise RuntimeError(f"missing entry: {name}")
+                return v.read()
+
+            import py7zr.io
+
+            class _MemIO(py7zr.io.Py7zIO):
+                def __init__(self):
+                    self.buf = io.BytesIO()
+                    self.length = 0
+                    self.lock = threading.Lock()
+
+                def write(self, data):
+                    with self.lock:
+                        self.buf.write(data)
+                        self.length += len(data)
+
+                def read(self, size=None):
+                    with self.lock:
+                        return self.buf.getvalue() if size is None else self.buf.getvalue()[:size]
+
+                def seek(self, offset, whence=0):
+                    with self.lock:
+                        return self.buf.seek(offset, whence)
+
+                def flush(self):
+                    return
+
+                def size(self):
+                    return self.length
+
+                def getvalue(self):
+                    with self.lock:
+                        return self.buf.getvalue()
+
+            class _MemFactory(py7zr.io.WriterFactory):
+                def __init__(self):
+                    self.products = {}
+
+                def create(self, filename: str):
+                    product = _MemIO()
+                    self.products[filename] = product
+                    return product
+
+            try:
+                if hasattr(self.sz_file, "reset"):
+                    self.sz_file.reset()
+            except Exception:
+                pass
+
+            factory = _MemFactory()
+            self.sz_file.extract(targets=[name], factory=factory)
+
+            io_obj = factory.products.get(name)
+            if not io_obj:
                 raise RuntimeError(f"missing entry: {name}")
-            return v.read()
 
-        import py7zr.io
-
-        class _MemIO(py7zr.io.Py7zIO):
-            def __init__(self):
-                self.buf = io.BytesIO()
-                self.length = 0
-                self.lock = threading.Lock()
-
-            def write(self, data):
-                with self.lock:
-                    self.buf.write(data)
-                    self.length += len(data)
-
-            def read(self, size=None):
-                with self.lock:
-                    return self.buf.getvalue() if size is None else self.buf.getvalue()[:size]
-
-            def seek(self, offset, whence=0):
-                with self.lock:
-                    return self.buf.seek(offset, whence)
-
-            def flush(self):
-                return
-
-            def size(self):
-                return self.length
-
-            def getvalue(self):
-                with self.lock:
-                    return self.buf.getvalue()
-
-        class _MemFactory(py7zr.io.WriterFactory):
-            def __init__(self):
-                self.products = {}
-
-            def create(self, filename: str):
-                product = _MemIO()
-                self.products[filename] = product
-                return product
-
-        try:
-            if hasattr(self.sz_file, "reset"):
-                self.sz_file.reset()
-        except Exception:
-            pass
-
-        factory = _MemFactory()
-        self.sz_file.extract(targets=[name], factory=factory)
-
-        io_obj = factory.products.get(name)
-        if not io_obj:
-            raise RuntimeError(f"missing entry: {name}")
-
-        return io_obj.getvalue()
+            return io_obj.getvalue()
 
     def get_toc(self) -> list:
         if not self.is_valid:
@@ -845,11 +866,13 @@ class SevenZipContentProvider(ContentProvider):
             if image.hasalpha():
                 image = image.flatten(background=[255, 255, 255])
 
-            if image.bands == 1:
-                image = image.bandjoin([image, image])
-
             if image.interpretation != 'srgb':
                 image = image.colourspace('srgb')
+
+            if image.bands == 1:
+                image = image.bandjoin([image, image])
+            elif image.bands > 3:
+                image = image.extract_band(0, n=3)
 
             if image.format != 'uchar':
                 image = image.cast('uchar')
@@ -860,29 +883,30 @@ class SevenZipContentProvider(ContentProvider):
             return None
 
     def _load_original_image(self, page_index: int) -> pyvips.Image | None:
-        if page_index in self._img_cache:
-            return self._img_cache[page_index]
+        with self._lock:
+            if page_index in self._img_cache:
+                return self._img_cache[page_index]
 
-        if not (0 <= page_index < self.page_count):
-            return None
-
-        image_name = self.image_list[page_index]
-        try:
-            image_data = self._read_file(image_name)
-            img = self._data_to_vips_image(image_data)
-
-            if img is None:
+            if not (0 <= page_index < self.page_count):
                 return None
 
-            if len(self._img_cache) >= self._img_cache_limit:
-                first_key = next(iter(self._img_cache.keys()))
-                del self._img_cache[first_key]
+            image_name = self.image_list[page_index]
+            try:
+                image_data = self._read_file(image_name)
+                img = self._data_to_vips_image(image_data)
 
-            self._img_cache[page_index] = img
-            return img
-        except Exception as e:
-            print(f"[ERROR] Failed to load image {image_name}: {e}")
-            return None
+                if img is None:
+                    return None
+
+                if len(self._img_cache) >= self._img_cache_limit:
+                    first_key = next(iter(self._img_cache.keys()))
+                    del self._img_cache[first_key]
+
+                self._img_cache[page_index] = img
+                return img
+            except Exception as e:
+                print(f"[ERROR] Failed to load image {image_name}: {e}")
+                return None
 
     def render_to_data(self, page_index: int, zoom: float) -> tuple[int, int, bytes] | None:
         src_vips = self._load_original_image(page_index)
@@ -949,21 +973,23 @@ class SevenZipContentProvider(ContentProvider):
         return self.sz_file is not None
 
     def set_memory_profile(self, profile: dict):
-        self._img_cache_limit = int(profile.get("source_image_cache_pages", 32))
+        with self._lock:
+            self._img_cache_limit = int(profile.get("source_image_cache_pages", 32))
 
-        while len(self._img_cache) > self._img_cache_limit:
-            first_key = next(iter(self._img_cache.keys()))
-            del self._img_cache[first_key]
+            while len(self._img_cache) > self._img_cache_limit:
+                first_key = next(iter(self._img_cache.keys()))
+                del self._img_cache[first_key]
 
     def close(self):
-        self._img_cache.clear()
-        self._size_cache.clear()
-        if self.sz_file:
-            try:
-                self.sz_file.close()
-            except Exception:
-                pass
-        self.sz_file = None
+        with self._lock:
+            self._img_cache.clear()
+            self._size_cache.clear()
+            if self.sz_file:
+                try:
+                    self.sz_file.close()
+                except Exception:
+                    pass
+            self.sz_file = None
 
     @property
     def page_count(self) -> int:
@@ -974,23 +1000,24 @@ class SevenZipContentProvider(ContentProvider):
         return False
 
     def get_page_size(self, page_index: int) -> tuple[float, float]:
-        if page_index in self._size_cache:
-            return self._size_cache[page_index]
+        with self._lock:
+            if page_index in self._size_cache:
+                return self._size_cache[page_index]
 
-        if not (0 <= page_index < self.page_count):
-            return (1, 1)
+            if not (0 <= page_index < self.page_count):
+                return (1, 1)
 
-        try:
-            image_name = self.image_list[page_index]
-            image_data = self._read_file(image_name)
-            with pyvips.Image.new_from_buffer(image_data, "") as vips_img:
-                size = (vips_img.width, vips_img.height)
+            try:
+                image_name = self.image_list[page_index]
+                image_data = self._read_file(image_name)
+                with pyvips.Image.new_from_buffer(image_data, "") as vips_img:
+                    size = (vips_img.width, vips_img.height)
 
-            self._size_cache[page_index] = size
-            return size
-        except Exception as e:
-            print(f"[ERROR] pyvips failed to get page size: {e}")
-            return (1, 1)
+                self._size_cache[page_index] = size
+                return size
+            except Exception as e:
+                print(f"[ERROR] pyvips failed to get page size: {e}")
+                return (1, 1)
 
     def get_page_images(self, page_index: int) -> list[dict]:
         if not self.is_valid or not (0 <= page_index < self.page_count):
