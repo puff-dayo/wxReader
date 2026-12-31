@@ -623,18 +623,6 @@ class MainFrame(wx.Frame):
         self.file_progress = cfg.get("file_progress", {})
 
         try:
-            if cfg.get("window_fullscreen", False):
-                def _do_fullscreen():
-                    self.ShowFullScreen(True, style=wx.FULLSCREEN_NOBORDER | wx.FULLSCREEN_NOCAPTION)
-                    item = self.menubar.FindMenuItem(self.id_fullscreen)
-                    if item:
-                        item.Check(True)
-
-                wx.CallAfter(_do_fullscreen)
-        except Exception as e:
-            print(f"[ERROR] wxReader Failed to restore fullscreen: {e}")
-
-        try:
             show_sidebar = bool(cfg.get("show_sidebar", False))
             if show_sidebar and not self.splitter.IsSplit():
                 self.splitter.SplitVertically(self.sidebar, self.notebook, 250)
@@ -694,6 +682,8 @@ class MainFrame(wx.Frame):
         self.Bind(wx.EVT_BUTTON, lambda e: self._populate_folder_view_list(force=True), self.btn_fv_refresh)
         self.Bind(wx.EVT_BUTTON, self.on_open_library, self.btn_fv_gallery)
         self.Bind(wx.EVT_MENU, self.on_switch_sidebar_tab, id=self.id_switch_tab)
+
+        self.Bind(wx.EVT_CHAR_HOOK, self._on_popup_key)
 
         self.notebook.Bind(aui.EVT_AUINOTEBOOK_PAGE_CLOSE, self.on_tab_close)
         self.notebook.Bind(aui.EVT_AUINOTEBOOK_PAGE_CLOSED, self.on_tab_closed)
@@ -2580,7 +2570,8 @@ class MainFrame(wx.Frame):
     def on_fullscreen(self, evt):
         is_full = self.IsFullScreen()
 
-        self.ShowFullScreen(not is_full, style=wx.FULLSCREEN_NOBORDER | wx.FULLSCREEN_NOCAPTION)
+        # self.ShowFullScreen(not is_full, style=wx.FULLSCREEN_NOBORDER | wx.FULLSCREEN_NOCAPTION) <- buggy, need help...
+        self.ShowFullScreen(not is_full)
         self._update_ui()
 
     def _apply_sidebar_tree_theme(self):
@@ -2739,6 +2730,38 @@ class MainFrame(wx.Frame):
 
         self._sync_legacy_filter_menu_from_chain()
         self._update_ui()
+
+    def _show_menu_popup(self):
+        if not self.IsFullScreen():
+            return
+        if getattr(self, "_menu_popup_active", False):
+            return
+        self._menu_popup_active = True
+        mb = self.menubar
+        popup = wx.Menu()
+        borrowed = []
+        try:
+            while mb.GetMenuCount():
+                label = mb.GetMenuLabel(0)
+                menu = mb.Remove(0)
+                item = popup.AppendSubMenu(menu, label)
+                borrowed.append((label, menu, item))
+            self.PopupMenu(popup, wx.Point(0, 0))
+        finally:
+            for label, menu, item in borrowed:
+                popup.Remove(item)
+                item.SetSubMenu(None)
+                item.Destroy()
+                mb.Append(menu, label)
+            popup.Destroy()
+            self._menu_popup_active = False
+
+    def _on_popup_key(self, evt):
+        if self.IsFullScreen():
+            if evt.GetKeyCode() == wx.WXK_ALT:
+                wx.CallAfter(self._show_menu_popup)
+                return
+        evt.Skip()
 
     def on_about(self, event):
         dlg = AboutDialog(self)
