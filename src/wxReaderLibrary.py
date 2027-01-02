@@ -1,12 +1,17 @@
 import concurrent.futures
 import os
 import queue
+import sqlite3
 import threading
 import time
 
+from contextlib import closing
+
+import fitz
 import wx
 
-from wxReaderIcon import get_app_icon
+from wxReaderConfigUtil import app_dir, load_config, save_config
+from wxReaderIcon import get_app_icon, msw_set_theme
 from wxReaderProvider import PdfContentProvider, ArchiveContentProvider
 from wxReaderProvider import SevenZipContentProvider
 from wxReaderString import SUPPORTED_EXTENSIONS
@@ -20,6 +25,8 @@ THUMB_WIDTH = 140
 THUMB_HEIGHT = 200
 PANEL_HEIGHT = THUMB_HEIGHT + 55
 MAX_WORKERS = max(1, (os.cpu_count() or 2) - 1)
+CACHE_LIMITS = (32, 64, 128, 256)
+CACHE_BATCH_SIZE = 64
 LIGHT_GALLERY_THEME = {
     "bg": wx.Colour(240, 240, 240),
     "card": wx.Colour(240, 240, 240),
@@ -85,6 +92,7 @@ class VirtualThumbnailCanvas(wx.ScrolledWindow):
 
         self.files = []
         self.bitmap_map = {}
+        self.file_indices = {}
         self.hover_index = -1
         self.columns = 1
 
@@ -101,6 +109,7 @@ class VirtualThumbnailCanvas(wx.ScrolledWindow):
     def clear(self):
         self.files.clear()
         self.bitmap_map.clear()
+        self.file_indices.clear()
         self.hover_index = -1
         self.SetVirtualSize((self.GetClientSize().width, 0))
         self.Scroll(0, 0)
@@ -110,6 +119,7 @@ class VirtualThumbnailCanvas(wx.ScrolledWindow):
         old_view = self.GetViewStart()
 
         self.files = list(files)
+        self.file_indices = {path: index for index, path in enumerate(self.files)}
         self._recalc_virtual_size()
 
         if keep_scroll:
@@ -122,9 +132,8 @@ class VirtualThumbnailCanvas(wx.ScrolledWindow):
     def update_bitmap(self, file_path, bitmap):
         self.bitmap_map[file_path] = bitmap
 
-        try:
-            index = self.files.index(file_path)
-        except ValueError:
+        index = self.file_indices.get(file_path)
+        if index is None:
             return
 
         if self._index_is_visible(index):
@@ -420,35 +429,229 @@ class GalleryProgressLine(wx.Panel):
             dc.DrawRectangle(0, y, fill_w, line_h)
 
 
+class ThumbnailCache:
+    lock = threading.Lock()
+    generation = 0
+    limit = None
+
+    @staticmethod
+    def path():
+        return os.path.join(app_dir(), "wxReaderLibrary.db")
+
+    @staticmethod
+    def key(path):
+        return os.path.normcase(os.path.abspath(path))
+
+    @classmethod
+    def connect(cls):
+        db = sqlite3.connect(cls.path())
+        try:
+            db.execute("PRAGMA auto_vacuum = FULL")
+            db.execute("CREATE TABLE IF NOT EXISTS thumbnails (path TEXT PRIMARY KEY, mtime INTEGER, width INTEGER, height INTEGER, data BLOB, last_access INTEGER)")
+            db.execute("CREATE INDEX IF NOT EXISTS thumbnails_access ON thumbnails(last_access)")
+            db.commit()
+            return db
+        except Exception:
+            db.close()
+            raise
+
+    @classmethod
+    def get_limit(cls):
+        if cls.limit is None:
+            value = load_config().get("library_cache_mb", 256)
+            cls.limit = value if value in CACHE_LIMITS else 256
+        return cls.limit
+
+    @classmethod
+    def trim(cls, db):
+        limit = cls.get_limit() * 1024 * 1024
+        while os.path.getsize(cls.path()) > limit:
+            cursor = db.execute("DELETE FROM thumbnails WHERE path IN (SELECT path FROM thumbnails ORDER BY last_access LIMIT ?)", (CACHE_BATCH_SIZE,))
+            db.commit()
+            if not cursor.rowcount:
+                break
+
+    @classmethod
+    def read(cls, files, metadata, generation):
+        with cls.lock:
+            if generation != cls.generation:
+                return {}
+            with closing(cls.connect()) as db:
+                hits = {}
+                now = time.time_ns()
+                for path in files:
+                    key = cls.key(path)
+                    row = db.execute("SELECT width, height, data FROM thumbnails WHERE path = ? AND mtime = ?", (key, metadata[path])).fetchone()
+                    if row:
+                        hits[path] = row
+                        db.execute("UPDATE thumbnails SET last_access = ? WHERE path = ?", (now, key))
+                db.commit()
+                return hits
+
+    @classmethod
+    def write(cls, records, generation):
+        if not records:
+            return
+        with cls.lock:
+            if generation != cls.generation:
+                return
+            with closing(cls.connect()) as db:
+                db.executemany("INSERT OR REPLACE INTO thumbnails VALUES (?, ?, ?, ?, ?, ?)", records)
+                db.commit()
+                cls.trim(db)
+
+    @classmethod
+    def set_limit(cls, value):
+        with cls.lock:
+            cfg = load_config()
+            cfg["library_cache_mb"] = value
+            if not save_config(cfg):
+                raise OSError("Failed to save cache settings")
+            cls.limit = value
+            if os.path.exists(cls.path()):
+                with closing(cls.connect()) as db:
+                    cls.trim(db)
+
+    @classmethod
+    def clear(cls):
+        with cls.lock:
+            cls.generation += 1
+            if os.path.exists(cls.path()):
+                with closing(cls.connect()) as db:
+                    db.execute("DELETE FROM thumbnails")
+                    db.commit()
+
+    @classmethod
+    def size(cls):
+        return os.path.getsize(cls.path()) if os.path.exists(cls.path()) else 0
+
+
+class CacheManagerDialog(wx.Dialog):
+    def __init__(self, parent):
+        super().__init__(parent, title=_("Cache Manager"))
+        sizer = wx.BoxSizer(wx.VERTICAL)
+        self.usage_lbl = wx.StaticText(self)
+        sizer.Add(self.usage_lbl, 0, wx.EXPAND | wx.ALL, 10)
+        row = wx.BoxSizer(wx.HORIZONTAL)
+        row.Add(wx.StaticText(self, label=_("Cache limit:")), 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 10)
+        self.limit_choice = wx.Choice(self, choices=["32 MB", "64 MB", "128 MB", "256 MB"])
+        self.limit_choice.SetSelection(CACHE_LIMITS.index(ThumbnailCache.get_limit()))
+        row.Add(self.limit_choice, 1, wx.EXPAND)
+        sizer.Add(row, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 10)
+        buttons = wx.BoxSizer(wx.HORIZONTAL)
+        clear_btn = wx.Button(self, label=_("Clear Cache"))
+        buttons.Add(clear_btn, 0, wx.RIGHT, 10)
+        buttons.AddStretchSpacer()
+        buttons.Add(wx.Button(self, wx.ID_CLOSE, _("Close")), 0)
+        sizer.Add(buttons, 0, wx.EXPAND | wx.ALL, 10)
+        self.limit_choice.Bind(wx.EVT_CHOICE, self.on_limit)
+        clear_btn.Bind(wx.EVT_BUTTON, self.on_clear)
+        self.Bind(wx.EVT_BUTTON, lambda evt: self.EndModal(wx.ID_CLOSE), id=wx.ID_CLOSE)
+        self.update_usage()
+        self.SetSizerAndFit(sizer)
+        self.SetMinSize(self.GetSize())
+        self.CenterOnParent()
+
+    def update_usage(self):
+        self.usage_lbl.SetLabel(_("Disk cache:") + f" {ThumbnailCache.size() / (1024 * 1024):.1f} MB")
+
+    def on_limit(self, evt):
+        try:
+            ThumbnailCache.set_limit(CACHE_LIMITS[self.limit_choice.GetSelection()])
+        except (OSError, sqlite3.Error) as e:
+            wx.MessageBox(str(e), _("Cache Error"), wx.OK | wx.ICON_ERROR, self)
+        self.limit_choice.SetSelection(CACHE_LIMITS.index(ThumbnailCache.get_limit()))
+        self.update_usage()
+
+    def on_clear(self, evt):
+        try:
+            ThumbnailCache.clear()
+        except (OSError, sqlite3.Error) as e:
+            wx.MessageBox(str(e), _("Cache Error"), wx.OK | wx.ICON_ERROR, self)
+        self.update_usage()
+
+
 class LibraryManagerThread(threading.Thread):
-    def __init__(self, files, result_queue):
+    def __init__(self, files, metadata, result_queue, cache_generation=None):
         super().__init__()
-        self.files = files
+        self.files = files[:]
+        self.metadata = metadata
         self.result_queue = result_queue
         self.running = True
         self.daemon = True
+        self.cache_generation = ThumbnailCache.generation if cache_generation is None else cache_generation
+        self.cache_enabled = True
 
     def stop(self):
         self.running = False
 
+    def cache_error(self, error):
+        self.cache_enabled = False
+        print(f"[ERROR] wxReader thumbnail cache: {error}")
+
+    def flush_cache(self, records):
+        if self.cache_enabled and records:
+            try:
+                ThumbnailCache.write(records, self.cache_generation)
+            except (OSError, sqlite3.Error) as e:
+                self.cache_error(e)
+        records.clear()
+
     def run(self):
+        missing = []
+        for start in range(0, len(self.files), CACHE_BATCH_SIZE):
+            if not self.running:
+                return
+            batch = self.files[start:start + CACHE_BATCH_SIZE]
+            hits = {}
+            if self.cache_enabled:
+                try:
+                    hits = ThumbnailCache.read(batch, self.metadata, self.cache_generation)
+                except (OSError, sqlite3.Error) as e:
+                    self.cache_error(e)
+            for path in batch:
+                if not self.running:
+                    return
+                if path in hits:
+                    w, h, data = hits[path]
+                    try:
+                        pix = fitz.Pixmap(data)
+                        if pix.width == w and pix.height == h and pix.n == 3:
+                            self.result_queue.put((path, w, h, pix.samples))
+                            continue
+                    except Exception:
+                        pass
+                missing.append(path)
+
+        records = []
         with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
             future_to_file = {
                 executor.submit(process_cover_with_provider, f, THUMB_WIDTH, THUMB_HEIGHT): f
-                for f in self.files
+                for f in missing
             }
-
             for future in concurrent.futures.as_completed(future_to_file):
                 if not self.running:
                     for f in future_to_file:
                         f.cancel()
-                    executor.shutdown(wait=False)
-                    return
+                    break
+                path = future_to_file[future]
                 try:
                     res = future.result()
-                    self.result_queue.put(res)
                 except Exception as e:
                     print(f"[ERROR] wxReader background thread failed: {e}")
+                    res = (path, 0, 0, None)
+                self.result_queue.put(res)
+                path, w, h, data = res
+                if self.cache_enabled and data:
+                    try:
+                        pix = fitz.Pixmap(fitz.csRGB, w, h, bytes(data), False)
+                        jpeg = pix.tobytes("jpeg", jpg_quality=85)
+                        records.append((ThumbnailCache.key(path), self.metadata[path], w, h, jpeg, time.time_ns()))
+                    except Exception as e:
+                        print(f"[ERROR] wxReader thumbnail encoding failed: {e}")
+                if len(records) >= CACHE_BATCH_SIZE:
+                    self.flush_cache(records)
+            self.flush_cache(records)
 
 
 class LibraryFrame(wx.Frame):
@@ -460,6 +663,8 @@ class LibraryFrame(wx.Frame):
         self.theme = get_gallery_theme(dark_mode)
 
         self.manager_thread = None
+        self.scan_generation = 0
+        self.closed = False
         self.result_queue = queue.Queue()
         self.supported_exts = SUPPORTED_EXTENSIONS
 
@@ -509,17 +714,22 @@ class LibraryFrame(wx.Frame):
 
         self.gauge = GalleryProgressLine(self, self.theme, range=100)
         self.status_lbl = wx.StaticText(self, label=_("Ready"))
+        self.btn_cache = wx.Button(self, label=_("Cache Manager"))
+        bottom_sizer = wx.BoxSizer(wx.HORIZONTAL)
+        bottom_sizer.Add(self.status_lbl, 1, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 5)
+        bottom_sizer.Add(self.btn_cache, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 5)
 
         main_sizer.Add(top_panel, 0, wx.EXPAND | wx.ALL, 5)
         main_sizer.Add(self.gallery, 1, wx.EXPAND | wx.LEFT | wx.RIGHT, 10)
         main_sizer.Add(self.gauge, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 0)
-        main_sizer.Add(self.status_lbl, 0, wx.EXPAND | wx.ALL, 5)
+        main_sizer.Add(bottom_sizer, 0, wx.EXPAND)
 
         self.SetSizer(main_sizer)
         self.Layout()
 
         self.combo_sort.Bind(wx.EVT_COMBOBOX, self.on_sort_change)
         self.btn_refresh.Bind(wx.EVT_BUTTON, self.on_refresh)
+        self.btn_cache.Bind(wx.EVT_BUTTON, self.on_cache_manager)
         self.chk_stay_on_top.Bind(wx.EVT_CHECKBOX, self.on_toggle_top)
         self.Bind(wx.EVT_CLOSE, self.on_close)
 
@@ -544,11 +754,10 @@ class LibraryFrame(wx.Frame):
 
         self.update_timer.Stop()
 
-        while not self.result_queue.empty():
-            try:
-                self.result_queue.get_nowait()
-            except queue.Empty:
-                break
+        self.manager_thread = None
+        self.result_queue = queue.Queue()
+        self.scan_generation += 1
+        self.cache_generation = ThumbnailCache.generation
 
         self.gallery.clear()
         self.file_metadata.clear()
@@ -562,15 +771,14 @@ class LibraryFrame(wx.Frame):
 
         threading.Thread(
             target=self._scan_worker,
-            args=(current_dir, sort_mode),
+            args=(current_dir, sort_mode, self.scan_generation),
             daemon=True
         ).start()
 
         self.Raise()
 
-    def _scan_worker(self, directory, sort_mode):
+    def _scan_worker(self, directory, sort_mode, generation):
         try:
-            all_files = os.listdir(directory)
             valid_files = []
             metadata = {}
 
@@ -581,7 +789,7 @@ class LibraryFrame(wx.Frame):
                         if ext in self.supported_exts:
                             full_path = entry.path
                             valid_files.append(full_path)
-                            metadata[full_path] = entry.stat().st_mtime
+                            metadata[full_path] = entry.stat().st_mtime_ns
 
             if sort_mode == 0:
                 valid_files.sort(key=lambda x: os.path.basename(x).lower())
@@ -592,16 +800,23 @@ class LibraryFrame(wx.Frame):
             elif sort_mode == 3:
                 valid_files.sort(key=lambda x: metadata[x])
 
-            wx.CallAfter(self._on_scan_complete, valid_files, metadata)
+            wx.CallAfter(self._on_scan_complete, valid_files, metadata, generation)
 
         except Exception as e:
-            wx.CallAfter(self.status_lbl.SetLabel, _("Scan Error") + f": {e}")
+            wx.CallAfter(self._on_scan_error, str(e), generation)
 
-    def _on_scan_complete(self, valid_files, metadata):
+    def _on_scan_error(self, error, generation):
+        if not self.closed and generation == self.scan_generation:
+            self.gauge.SetValue(0)
+            self.status_lbl.SetLabel(_("Scan Error") + f": {error}")
+
+    def _on_scan_complete(self, valid_files, metadata, generation):
+        if self.closed or generation != self.scan_generation:
+            return
         self.file_metadata = metadata
         self.files_to_create = valid_files[:]
 
-        self.gallery.set_files(self.files_to_create)
+        self.on_sort_change(None)
 
         self.gauge.SetRange(len(self.files_to_create))
         self.gauge.SetValue(0)
@@ -618,7 +833,9 @@ class LibraryFrame(wx.Frame):
 
         self.manager_thread = LibraryManagerThread(
             self.files_to_create,
-            self.result_queue
+            self.file_metadata,
+            self.result_queue,
+            self.cache_generation
         )
         self.manager_thread.start()
 
@@ -677,7 +894,7 @@ class LibraryFrame(wx.Frame):
                 if self.processed_count % 5 == 0:
                     self.status_lbl.SetLabel(_("Loading thumbnails...")+f"{self.processed_count}/{self.gauge.GetRange()}")
 
-            if self.processed_count >= self.gauge.GetRange() and self.result_queue.empty():
+            if self.processed_count >= self.gauge.GetRange() and self.result_queue.empty() and not self.manager_thread.is_alive():
                 self.update_timer.Stop()
                 self.status_lbl.SetLabel(_("Done."))
                 self.gauge.SetValue(self.gauge.GetRange())
@@ -699,6 +916,12 @@ class LibraryFrame(wx.Frame):
         except Exception as e:
             print(f"Failed to create image for {file_path}: {e}")
 
+    def on_cache_manager(self, evt):
+        dlg = CacheManagerDialog(self)
+        msw_set_theme(dlg)
+        dlg.ShowModal()
+        dlg.Destroy()
+
     def on_refresh(self, evt):
         self.load_files()
 
@@ -715,7 +938,9 @@ class LibraryFrame(wx.Frame):
             self.open_callback(path)
 
     def on_close(self, evt):
+        self.closed = True
         self.update_timer.Stop()
+        self.gauge.SetValue(0)
         if self.manager_thread:
             self.manager_thread.stop()
         evt.Skip()
