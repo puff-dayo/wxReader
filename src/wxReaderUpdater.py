@@ -104,7 +104,6 @@ class NewVersionDialog(wx.Dialog):
         v_sizer.Add(lbl_notes, 0, wx.LEFT, 20)
 
         self.txt_notes = wx.TextCtrl(panel, value=notes, style=wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_BESTWRAP)
-        self.txt_notes.SetBackgroundColour(wx.Colour(250, 250, 250))
         self.txt_notes.SetFont(get_app_font())
         v_sizer.Add(self.txt_notes, 1, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 20)
 
