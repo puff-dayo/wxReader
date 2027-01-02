@@ -2,13 +2,13 @@
 # Copyright (C) 2026 ORGANIZATION
 # This file is distributed under the same license as the PROJECT project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
-# setsuna-dayo <no@email.hehe>, 2026.
+# setsuna-dayo <no@email.hehe>, 2026, 2027.
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 17:05+0800\n"
-"PO-Revision-Date: 2026-12-31 17:11+0800\n"
+"POT-Creation-Date: 2027-01-02 17:24+0800\n"
+"PO-Revision-Date: 2027-01-02 17:57+0800\n"
 "Last-Translator: setsuna-dayo <no@email.hehe>\n"
 "Language-Team: info\n"
 "Language: zh\n"
@@ -19,403 +19,440 @@ msgstr ""
 "X-Generator: Virtaal 0.7.1\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: wxReader.py:443
+#: wxReader.py:445
 msgid "Search Outline"
 msgstr "搜索大纲"
 
-#: wxReader.py:453
+#: wxReader.py:455
 msgid "Outline"
 msgstr "文件大纲"
 
-#: wxReader.py:462
+#: wxReader.py:467
+msgid "Quick Access"
+msgstr "快速访问"
+
+#: wxReader.py:480
 msgid "Dir Up"
 msgstr "向上"
 
-#: wxReader.py:465
+#: wxReader.py:483
 msgid "Locate"
 msgstr "定位"
 
-#: wxReader.py:468 wxReader.py:499
+#: wxReader.py:486 wxReader.py:519
 msgid "Gallery"
 msgstr "画廊"
 
-#: wxReader.py:488
+#: wxReader.py:508
 msgid "File Browser"
 msgstr "文件导览"
 
-#: wxReader.py:497 wxReaderLibrary.py:486
+#: wxReader.py:517 wxReaderLibrary.py:698
 msgid "Refresh"
 msgstr "刷新"
 
-#: wxReader.py:504
+#: wxReader.py:524
 msgid "Newest"
 msgstr "最新"
 
-#: wxReader.py:505
+#: wxReader.py:525
 msgid "Oldest"
 msgstr "最旧"
 
-#: wxReader.py:555
+#: wxReader.py:575
 msgid "Clear search"
 msgstr "清除"
 
-#: wxReader.py:556
+#: wxReader.py:576
 msgid "Open a random book"
 msgstr "随机打开一本书"
 
-#: wxReader.py:578
+#: wxReader.py:598
 msgid "Folder List"
 msgstr "资料夹列表"
 
-#: wxReader.py:743
+#: wxReader.py:757
 msgid "Blank Tab"
 msgstr "空的标签页"
 
-#: wxReader.py:860
+#: wxReader.py:874
 msgid "&Open..."
 msgstr "打开(&O)"
 
-#: wxReader.py:861
+#: wxReader.py:875
 msgid "&Close"
 msgstr "关闭(&C)"
 
-#: wxReader.py:866
+#: wxReader.py:880
 msgid "&Gallery Mode"
 msgstr "画廊模式(&G)"
 
-#: wxReader.py:871
+#: wxReader.py:885
 msgid "Recent Files..."
 msgstr "最近文件…"
 
-#: wxReader.py:874
+#: wxReader.py:888
 msgid "Reopen Last Files"
 msgstr "自动恢复标签"
 
-#: wxReader.py:879
+#: wxReader.py:893
 msgid "Edit pswd.txt"
 msgstr "编辑密码簿"
 
-#: wxReader.py:884
+#: wxReader.py:898
 msgid "Dark Mode"
 msgstr "深色模式"
 
-#: wxReader.py:888
+#: wxReader.py:902
 msgid "Preferences"
 msgstr "偏好设置"
 
-#: wxReader.py:899
+#: wxReader.py:905
+msgid "Nav Circle Settings..."
+msgstr "导航圆环设置..."
+
+#: wxReader.py:916
 msgid "Languages..."
 msgstr "语言…"
 
-#: wxReader.py:902
+#: wxReader.py:919
 msgid "E&xit"
 msgstr "退出(&X)"
 
-#: wxReader.py:904
+#: wxReader.py:921
 msgid "&File"
 msgstr "文件(&F)"
 
-#: wxReader.py:910
+#: wxReader.py:927
 msgid "EPUB Comic Mode"
 msgstr "EPUB 漫画模式"
 
-#: wxReader.py:915
+#: wxReader.py:932
 msgid "Show &Sidebar"
 msgstr "显示侧边栏(&S)"
 
-#: wxReader.py:919
+#: wxReader.py:936
 msgid "Switch Sidebar Tab"
 msgstr "切换侧栏分页"
 
-#: wxReader.py:922
+#: wxReader.py:939
 msgid "Show &Tab-bar"
 msgstr "显示标签栏(&T)"
 
-#: wxReader.py:925
+#: wxReader.py:942
 msgid "Multi-tab Mode"
 msgstr "多标签页模式"
 
-#: wxReader.py:928
+#: wxReader.py:945
 msgid "Split Top Bar Tabs"
 msgstr "分裂顶栏标签页"
 
-#: wxReader.py:935
+#: wxReader.py:952
 msgid "Single Page View"
 msgstr "单页视图"
 
-#: wxReader.py:936
+#: wxReader.py:953
 msgid "Two Page View"
 msgstr "双页视图"
 
-#: wxReader.py:937
+#: wxReader.py:954
 msgid "Flow Mode"
 msgstr "连续页面视图"
 
-#: wxReader.py:941
+#: wxReader.py:958
 msgid "Add Blank Page at Start"
 msgstr "添加空白起始页"
 
-#: wxReader.py:947
+#: wxReader.py:964
 msgid "Left-to-Right"
 msgstr "从左往右"
 
-#: wxReader.py:948
+#: wxReader.py:965
 msgid "Right-to-Left"
 msgstr "从右往左"
 
-#: wxReader.py:950
+#: wxReader.py:967
 msgid "Page &Direction"
 msgstr "排页方向(&D)"
 
-#: wxReader.py:960
+#: wxReader.py:977
 msgid "Zoom &In"
 msgstr "放大(&I)"
 
-#: wxReader.py:961
+#: wxReader.py:978
 msgid "Zoom &Out"
 msgstr "缩小(&O)"
 
-#: wxReader.py:964
+#: wxReader.py:981
 msgid "Fit &Width"
 msgstr "匹配页宽(&W)"
 
-#: wxReader.py:965
+#: wxReader.py:982
 msgid "Fit &Page"
 msgstr "匹配全页(P)"
 
-#: wxReader.py:966
+#: wxReader.py:983
 msgid "Manual Zoom"
 msgstr "手动缩放"
 
-#: wxReader.py:970
+#: wxReader.py:987
 msgid "Scroll Lock"
 msgstr "滚动锁定"
 
-#: wxReader.py:974 wxReader.py:2428
+#: wxReader.py:991 wxReader.py:2510
 msgid "Set Margin and Gap"
 msgstr "设置页间距和边距"
 
-#: wxReader.py:978
+#: wxReader.py:995
 msgid "Background Color…"
 msgstr "背景颜色…"
 
-#: wxReader.py:983
+#: wxReader.py:1000
 msgid "Larger Font"
 msgstr "字体更大"
 
-#: wxReader.py:984
+#: wxReader.py:1001
 msgid "Smaller Font"
 msgstr "字体更小"
 
-#: wxReader.py:988
+#: wxReader.py:1005
 msgid "Full &Screen"
 msgstr "全屏(&S)"
 
-#: wxReader.py:998
+#: wxReader.py:1015
 msgid "Bilinear"
 msgstr "双线性法"
 
-#: wxReader.py:999
+#: wxReader.py:1016
 msgid "Lanczos"
 msgstr "兰乔斯法"
 
-#: wxReader.py:1000
+#: wxReader.py:1017
 msgid "DeMoiré"
 msgstr "去摩尔纹"
 
-#: wxReader.py:1002
+#: wxReader.py:1019
 msgid "Render Quality"
 msgstr "渲染质量"
 
-#: wxReader.py:1012
+#: wxReader.py:1029
 msgid "Potato"
 msgstr "土豆"
 
-#: wxReader.py:1013
+#: wxReader.py:1030
 msgid "Low"
 msgstr "低"
 
-#: wxReader.py:1014
+#: wxReader.py:1031
 msgid "Balanced"
 msgstr "均衡"
 
-#: wxReader.py:1015
+#: wxReader.py:1032
 msgid "Default"
 msgstr "默认"
 
-#: wxReader.py:1016
+#: wxReader.py:1033
 msgid "Performance"
 msgstr "性能"
 
-#: wxReader.py:1018
+#: wxReader.py:1035
 msgid "Memory Usage"
 msgstr "内存使用量"
 
-#: wxReader.py:1020
+#: wxReader.py:1037
 msgid "&View"
 msgstr "查看(&V)"
 
-#: wxReader.py:1029
+#: wxReader.py:1046
 msgid "Previous Page"
 msgstr "向前翻页"
 
-#: wxReader.py:1030
+#: wxReader.py:1047
 msgid "Next Page"
 msgstr "向后翻页"
 
-#: wxReader.py:1031
+#: wxReader.py:1048
 msgid "&Go to Page..."
 msgstr "去往页码(&G)"
 
-#: wxReader.py:1036
+#: wxReader.py:1053
 msgid "External Control"
 msgstr "外部控制"
 
-#: wxReader.py:1042
+#: wxReader.py:1059
 msgid "&Find..."
 msgstr "查找(&F)"
 
-#: wxReader.py:1045
+#: wxReader.py:1062
 msgid "Show TOC Dialog..."
 msgstr "显示大纲目录"
 
-#: wxReader.py:1047
+#: wxReader.py:1064
 msgid "&Navigate"
 msgstr "导航(&N)"
 
-#: wxReader.py:1053
+#: wxReader.py:1070
 msgid "Extract Page Text"
 msgstr "提取文字"
 
-#: wxReader.py:1056
+#: wxReader.py:1073
 msgid "Extract Page Images"
 msgstr "提取图片"
 
-#: wxReader.py:1061
+#: wxReader.py:1078
 msgid "Shader Settings..."
 msgstr "着色器设置…"
 
-#: wxReader.py:1066
+#: wxReader.py:1083
 msgid "None / Turn Off"
 msgstr "无 / 关闭"
 
-#: wxReader.py:1111
+#: wxReader.py:1128
 msgid "Use Effect Group..."
 msgstr "使用效果组..."
 
-#: wxReader.py:1113
+#: wxReader.py:1130
 msgid "&Process"
 msgstr "处理(&P)"
 
-#: wxReader.py:1118 wxReaderDialog.py:1735 wxReaderDialog.py:1786
+#: wxReader.py:1135 wxReaderDialog.py:1735 wxReaderDialog.py:1786
 msgid "Off"
 msgstr "关"
 
-#: wxReader.py:1119
+#: wxReader.py:1136
 msgid "Focus Band"
 msgstr "焦点带"
 
-#: wxReader.py:1120
+#: wxReader.py:1137
 msgid "Focus Curtain"
 msgstr "焦点帘"
 
-#: wxReader.py:1127
+#: wxReader.py:1144
 msgid "Mouse Control"
 msgstr "鼠标控制"
 
-#: wxReader.py:1128
+#: wxReader.py:1145
 msgid "Keyboard Control"
 msgstr "键盘控制"
 
-#: wxReader.py:1134
+#: wxReader.py:1152
 msgid "Help and Settings..."
 msgstr "帮助和设置..."
 
-#: wxReader.py:1136
+#: wxReader.py:1154
 msgid "&Accessibility"
 msgstr "无障碍(&A)"
 
-#: wxReader.py:1140
+#: wxReader.py:1158
 msgid "&About"
 msgstr "关于(&A)"
 
-#: wxReader.py:1141
+#: wxReader.py:1159
 msgid "&Info"
 msgstr "信息(&I)"
 
-#: wxReader.py:1144
+#: wxReader.py:1162
 msgid "Check for Updates..."
 msgstr "检查更新…"
 
-#: wxReader.py:1149
+#: wxReader.py:1167
 msgid "&Help Topics"
 msgstr "帮助主题(&H)"
 
-#: wxReader.py:1679
+#: wxReader.py:1698
 msgid "Need at least 2 tabs to split."
 msgstr "至少需要两个标签页才能分裂。"
 
-#: wxReader.py:2122
+#: wxReader.py:2043
+msgid "Failed to save Quick Access."
+msgstr "无法保存快速访问。"
+
+#: wxReader.py:2056
+msgid "Select a folder"
+msgstr "选择文件夹"
+
+#: wxReader.py:2062
+msgid "Folder already in Quick Access."
+msgstr "此文件夹已添加到快速访问。"
+
+#: wxReader.py:2064
+msgid "Add to Quick Access?"
+msgstr "添加到快速访问？"
+
+#: wxReader.py:2064 wxReader.py:2075 wxReaderDialog.py:191
+#: wxReaderDialog.py:1083 wxReaderDialog.py:1638 wxReaderDialog.py:1865
+msgid "Confirm"
+msgstr "确认"
+
+#: wxReader.py:2075
+msgid "Remove from Quick Access?"
+msgstr "从快速访问中移除？"
+
+#: wxReader.py:2084
+msgid "Folder not found."
+msgstr "找不到文件夹。"
+
+#: wxReader.py:2194
 msgid "Copy filename"
 msgstr "复制文件名"
 
-#: wxReader.py:2123
+#: wxReader.py:2195
 msgid "Copy path"
 msgstr "复制路径"
 
-#: wxReader.py:2125
+#: wxReader.py:2197
 msgid "Properties"
 msgstr "属性"
 
-#: wxReader.py:2129
+#: wxReader.py:2201
 msgid "Unable to open clipboard"
 msgstr "无法访问剪贴板。"
 
-#: wxReader.py:2163
+#: wxReader.py:2235
 msgid "Unable to open properties"
-msgstr ""
+msgstr "无法打开属性"
 
-#: wxReader.py:2269 wxReaderDialog.py:490
+#: wxReader.py:2341 wxReaderDialog.py:490
 msgid "Page"
 msgstr "页"
 
-#: wxReader.py:2274
+#: wxReader.py:2346
 msgid "<No text found on visible pages.>"
 msgstr "<可见页面上没有找到文本。>"
 
-#: wxReader.py:2283
+#: wxReader.py:2355
 msgid "Failed to extract text:"
 msgstr "提取文本失败："
 
-#: wxReader.py:2315
+#: wxReader.py:2387
 msgid "Error extracting images:"
 msgstr "提取图片失败："
 
-#: wxReader.py:2322
+#: wxReader.py:2394
 msgid "No images found on the visible page(s)."
 msgstr "可见页面上没有找到图片。"
 
-#: wxReader.py:2375
+#: wxReader.py:2447
 msgid "Enter page number"
 msgstr "输入页码"
 
-#: wxReader.py:2385
+#: wxReader.py:2457
 msgid "Page number out of range."
 msgstr "页面超出范围。"
 
-#: wxReader.py:2387
+#: wxReader.py:2459
 msgid "Invalid number."
 msgstr "请输入数字。"
 
-#: wxReader.py:2441
+#: wxReader.py:2523
 msgid "Numbers must be between 0 and 999."
 msgstr "数字必须在 0~999 之间。"
 
-#: wxReader.py:2443
+#: wxReader.py:2525
 msgid "Please enter integers only."
 msgstr "请输入数字。"
 
-#: wxReader.py:2605 wxReader.py:2750
+#: wxReader.py:2688 wxReader.py:2865
 msgid "Restart is required."
 msgstr "重新启动是需要的。"
 
@@ -443,26 +480,21 @@ msgstr "编辑"
 msgid "Clear Key"
 msgstr "清除"
 
-#: wxReaderDialog.py:128
+#: wxReaderDialog.py:128 wxReaderNavCircle.py:203
 msgid "Reset Defaults"
 msgstr "重设默认"
 
-#: wxReaderDialog.py:130 wxReaderDialog.py:1264
+#: wxReaderDialog.py:130 wxReaderDialog.py:1264 wxReaderNavCircle.py:223
 msgid "Save"
 msgstr "保存"
 
-#: wxReaderDialog.py:131 wxReaderView.py:1271
+#: wxReaderDialog.py:131 wxReaderNavCircle.py:142 wxReaderNavCircle.py:224
 msgid "Cancel"
 msgstr "取消"
 
 #: wxReaderDialog.py:191
 msgid "Reset all shortcuts to default?"
 msgstr "重置所有快捷方式到默认值？"
-
-#: wxReaderDialog.py:191 wxReaderDialog.py:1083 wxReaderDialog.py:1638
-#: wxReaderDialog.py:1865
-msgid "Confirm"
-msgstr "确认"
 
 #: wxReaderDialog.py:201
 msgid "Table of Contents"
@@ -478,6 +510,7 @@ msgstr "片段"
 
 #: wxReaderDialog.py:236 wxReaderDialog.py:325 wxReaderDialog.py:394
 #: wxReaderDialog.py:870 wxReaderDialog.py:924 wxReaderDialog.py:1419
+#: wxReaderLibrary.py:552
 msgid "Close"
 msgstr "关闭"
 
@@ -549,7 +582,7 @@ msgstr "查找"
 msgid "Context Snippet"
 msgstr "内容片段"
 
-#: wxReaderDialog.py:496 wxReaderLibrary.py:511
+#: wxReaderDialog.py:496 wxReaderLibrary.py:723
 msgid "Ready"
 msgstr "就绪"
 
@@ -813,119 +846,135 @@ msgstr ""
 msgid "Reset"
 msgstr "重置"
 
-#: wxReaderLibrary.py:456
+#: wxReaderLibrary.py:538 wxReaderLibrary.py:724
+msgid "Cache Manager"
+msgstr "缓存管理器"
+
+#: wxReaderLibrary.py:543
+msgid "Cache limit:"
+msgstr "缓存上限："
+
+#: wxReaderLibrary.py:549
+msgid "Clear Cache"
+msgstr "清除缓存"
+
+#: wxReaderLibrary.py:563
+msgid "Disk cache:"
+msgstr "磁盘缓存："
+
+#: wxReaderLibrary.py:569 wxReaderLibrary.py:577
+msgid "Cache Error"
+msgstr "缓存错误"
+
+#: wxReaderLibrary.py:666
 msgid "wxReader Gallery"
 msgstr "wxReader 画廊"
 
-#: wxReaderLibrary.py:482
+#: wxReaderLibrary.py:694
 msgid "Name (A-Z)"
 msgstr "文件名(A-Z)"
 
-#: wxReaderLibrary.py:482
+#: wxReaderLibrary.py:694
 msgid "Name (Z-A)"
 msgstr "文件名(Z-A)"
 
-#: wxReaderLibrary.py:483
+#: wxReaderLibrary.py:695
 msgid "Modified (Newest First)"
 msgstr "修改日期(新到旧)"
 
-#: wxReaderLibrary.py:483
+#: wxReaderLibrary.py:695
 msgid "Modified (Oldest First)"
 msgstr "修改日期(旧到新)"
 
-#: wxReaderLibrary.py:488
+#: wxReaderLibrary.py:700
 msgid "Sort by: "
 msgstr "排序方式："
 
-#: wxReaderLibrary.py:497
+#: wxReaderLibrary.py:709
 msgid "Stay on top"
 msgstr "置顶"
 
-#: wxReaderLibrary.py:557
+#: wxReaderLibrary.py:773
 msgid "Scanning directory..."
 msgstr "正在扫描目录…"
 
-#: wxReaderLibrary.py:598
+#: wxReaderLibrary.py:818
 msgid "Scan Error"
 msgstr "扫描错误"
 
-#: wxReaderLibrary.py:610
+#: wxReaderLibrary.py:832
 #, python-brace-format
 msgid "Found {} files. Creating thumbnails..."
 msgstr "找到了 {} 个文件。生成缩略图…"
 
-#: wxReaderLibrary.py:616 wxReaderLibrary.py:682
+#: wxReaderLibrary.py:838 wxReaderLibrary.py:906
 msgid "Done."
 msgstr "好了。"
 
-#: wxReaderLibrary.py:678
+#: wxReaderLibrary.py:902
 msgid "Loading thumbnails..."
 msgstr "加载缩略图…"
 
-#: wxReaderUpdater.py:53
+#: wxReaderNavCircle.py:59 wxReaderNavCircle.py:243
+msgid "Unavailable"
+msgstr "不可用"
+
+#: wxReaderNavCircle.py:182
+msgid "Nav Circle Settings"
+msgstr "导航圆环设置..."
+
+#: wxReaderNavCircle.py:200
+msgid "Replace"
+msgstr "替换"
+
+#: wxReaderNavCircle.py:205
+msgid "Fast"
+msgstr "快"
+
+#: wxReaderNavCircle.py:205
+msgid "Medium"
+msgstr "中"
+
+#: wxReaderNavCircle.py:205
+msgid "Slow"
+msgstr "慢"
+
+#: wxReaderNavCircle.py:217
+msgid "Hold Time"
+msgstr "长按时间"
+
+#: wxReaderUpdater.py:56
 msgid "Failed to check for updates."
 msgstr "检查更新失败。"
 
-#: wxReaderUpdater.py:68
+#: wxReaderUpdater.py:71
 msgid "You are using the latest version."
 msgstr "你正在使用最新版."
 
-#: wxReaderUpdater.py:73
+#: wxReaderUpdater.py:76
 msgid "Update Available"
 msgstr "更新是可用的"
 
-#: wxReaderUpdater.py:87
+#: wxReaderUpdater.py:90
 msgid "A new version is available!"
 msgstr "一个新版本是可用的！"
 
-#: wxReaderUpdater.py:91
+#: wxReaderUpdater.py:94
 #, python-brace-format
 msgid "Current: v{current}  ➜  New: v{new}"
 msgstr "当前：v{current} -> 新的：v{new}"
 
-#: wxReaderUpdater.py:100
+#: wxReaderUpdater.py:103
 msgid "Release Notes:"
 msgstr "发行笔记："
 
-#: wxReaderUpdater.py:110
+#: wxReaderUpdater.py:113
 msgid "Ignore"
 msgstr "无视"
 
-#: wxReaderUpdater.py:111
+#: wxReaderUpdater.py:114
 msgid "View Release Page"
 msgstr "查看发行页面"
-
-#: wxReaderView.py:298
-msgid "Nav Up"
-msgstr "上一页"
-
-#: wxReaderView.py:299
-msgid "Nav Down"
-msgstr "下一页"
-
-#: wxReaderView.py:300
-msgid "Single P"
-msgstr "单页视图"
-
-#: wxReaderView.py:301
-msgid "Double P"
-msgstr "双页视图"
-
-#: wxReaderView.py:302
-msgid "Zoom In"
-msgstr "放大"
-
-#: wxReaderView.py:303
-msgid "Zoom Out"
-msgstr "缩小"
-
-#: wxReaderView.py:304
-msgid "Fit Page"
-msgstr "匹配全页"
-
-#: wxReaderView.py:305
-msgid "Fit Width"
-msgstr "匹配页宽"
 
 #~ msgid "Up to date"
 #~ msgstr "已是最新"
@@ -935,3 +984,27 @@ msgstr "匹配页宽"
 
 #~ msgid "Generating covers..."
 #~ msgstr "生成画廊封面中…"
+
+#~ msgid "Nav Up"
+#~ msgstr "上一页"
+
+#~ msgid "Nav Down"
+#~ msgstr "下一页"
+
+#~ msgid "Single P"
+#~ msgstr "单页视图"
+
+#~ msgid "Double P"
+#~ msgstr "双页视图"
+
+#~ msgid "Zoom In"
+#~ msgstr "放大"
+
+#~ msgid "Zoom Out"
+#~ msgstr "缩小"
+
+#~ msgid "Fit Page"
+#~ msgstr "匹配全页"
+
+#~ msgid "Fit Width"
+#~ msgstr "匹配页宽"

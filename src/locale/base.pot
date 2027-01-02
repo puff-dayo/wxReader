@@ -1,14 +1,14 @@
 # Translations template for PROJECT.
-# Copyright (C) 2026 ORGANIZATION
+# Copyright (C) 2027 ORGANIZATION
 # This file is distributed under the same license as the PROJECT project.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
 #
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 17:05+0800\n"
+"POT-Creation-Date: 2027-01-02 17:24+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,403 +17,440 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: wxReader.py:443
+#: wxReader.py:445
 msgid "Search Outline"
 msgstr ""
 
-#: wxReader.py:453
+#: wxReader.py:455
 msgid "Outline"
 msgstr ""
 
-#: wxReader.py:462
+#: wxReader.py:467
+msgid "Quick Access"
+msgstr ""
+
+#: wxReader.py:480
 msgid "Dir Up"
 msgstr ""
 
-#: wxReader.py:465
+#: wxReader.py:483
 msgid "Locate"
 msgstr ""
 
-#: wxReader.py:468 wxReader.py:499
+#: wxReader.py:486 wxReader.py:519
 msgid "Gallery"
 msgstr ""
 
-#: wxReader.py:488
+#: wxReader.py:508
 msgid "File Browser"
 msgstr ""
 
-#: wxReader.py:497 wxReaderLibrary.py:486
+#: wxReader.py:517 wxReaderLibrary.py:698
 msgid "Refresh"
 msgstr ""
 
-#: wxReader.py:504
+#: wxReader.py:524
 msgid "Newest"
 msgstr ""
 
-#: wxReader.py:505
+#: wxReader.py:525
 msgid "Oldest"
 msgstr ""
 
-#: wxReader.py:555
+#: wxReader.py:575
 msgid "Clear search"
 msgstr ""
 
-#: wxReader.py:556
+#: wxReader.py:576
 msgid "Open a random book"
 msgstr ""
 
-#: wxReader.py:578
+#: wxReader.py:598
 msgid "Folder List"
 msgstr ""
 
-#: wxReader.py:743
+#: wxReader.py:757
 msgid "Blank Tab"
 msgstr ""
 
-#: wxReader.py:860
+#: wxReader.py:874
 msgid "&Open..."
 msgstr ""
 
-#: wxReader.py:861
+#: wxReader.py:875
 msgid "&Close"
 msgstr ""
 
-#: wxReader.py:866
+#: wxReader.py:880
 msgid "&Gallery Mode"
 msgstr ""
 
-#: wxReader.py:871
+#: wxReader.py:885
 msgid "Recent Files..."
 msgstr ""
 
-#: wxReader.py:874
+#: wxReader.py:888
 msgid "Reopen Last Files"
 msgstr ""
 
-#: wxReader.py:879
+#: wxReader.py:893
 msgid "Edit pswd.txt"
 msgstr ""
 
-#: wxReader.py:884
+#: wxReader.py:898
 msgid "Dark Mode"
 msgstr ""
 
-#: wxReader.py:888
+#: wxReader.py:902
 msgid "Preferences"
 msgstr ""
 
-#: wxReader.py:899
+#: wxReader.py:905
+msgid "Nav Circle Settings..."
+msgstr ""
+
+#: wxReader.py:916
 msgid "Languages..."
 msgstr ""
 
-#: wxReader.py:902
+#: wxReader.py:919
 msgid "E&xit"
 msgstr ""
 
-#: wxReader.py:904
+#: wxReader.py:921
 msgid "&File"
 msgstr ""
 
-#: wxReader.py:910
+#: wxReader.py:927
 msgid "EPUB Comic Mode"
 msgstr ""
 
-#: wxReader.py:915
+#: wxReader.py:932
 msgid "Show &Sidebar"
 msgstr ""
 
-#: wxReader.py:919
+#: wxReader.py:936
 msgid "Switch Sidebar Tab"
 msgstr ""
 
-#: wxReader.py:922
+#: wxReader.py:939
 msgid "Show &Tab-bar"
 msgstr ""
 
-#: wxReader.py:925
+#: wxReader.py:942
 msgid "Multi-tab Mode"
 msgstr ""
 
-#: wxReader.py:928
+#: wxReader.py:945
 msgid "Split Top Bar Tabs"
 msgstr ""
 
-#: wxReader.py:935
+#: wxReader.py:952
 msgid "Single Page View"
 msgstr ""
 
-#: wxReader.py:936
+#: wxReader.py:953
 msgid "Two Page View"
 msgstr ""
 
-#: wxReader.py:937
+#: wxReader.py:954
 msgid "Flow Mode"
 msgstr ""
 
-#: wxReader.py:941
+#: wxReader.py:958
 msgid "Add Blank Page at Start"
 msgstr ""
 
-#: wxReader.py:947
+#: wxReader.py:964
 msgid "Left-to-Right"
 msgstr ""
 
-#: wxReader.py:948
+#: wxReader.py:965
 msgid "Right-to-Left"
 msgstr ""
 
-#: wxReader.py:950
+#: wxReader.py:967
 msgid "Page &Direction"
 msgstr ""
 
-#: wxReader.py:960
+#: wxReader.py:977
 msgid "Zoom &In"
 msgstr ""
 
-#: wxReader.py:961
+#: wxReader.py:978
 msgid "Zoom &Out"
 msgstr ""
 
-#: wxReader.py:964
+#: wxReader.py:981
 msgid "Fit &Width"
 msgstr ""
 
-#: wxReader.py:965
+#: wxReader.py:982
 msgid "Fit &Page"
 msgstr ""
 
-#: wxReader.py:966
+#: wxReader.py:983
 msgid "Manual Zoom"
 msgstr ""
 
-#: wxReader.py:970
+#: wxReader.py:987
 msgid "Scroll Lock"
 msgstr ""
 
-#: wxReader.py:974 wxReader.py:2428
+#: wxReader.py:991 wxReader.py:2510
 msgid "Set Margin and Gap"
 msgstr ""
 
-#: wxReader.py:978
+#: wxReader.py:995
 msgid "Background Color…"
 msgstr ""
 
-#: wxReader.py:983
+#: wxReader.py:1000
 msgid "Larger Font"
 msgstr ""
 
-#: wxReader.py:984
+#: wxReader.py:1001
 msgid "Smaller Font"
 msgstr ""
 
-#: wxReader.py:988
+#: wxReader.py:1005
 msgid "Full &Screen"
 msgstr ""
 
-#: wxReader.py:998
+#: wxReader.py:1015
 msgid "Bilinear"
 msgstr ""
 
-#: wxReader.py:999
+#: wxReader.py:1016
 msgid "Lanczos"
 msgstr ""
 
-#: wxReader.py:1000
+#: wxReader.py:1017
 msgid "DeMoiré"
 msgstr ""
 
-#: wxReader.py:1002
+#: wxReader.py:1019
 msgid "Render Quality"
 msgstr ""
 
-#: wxReader.py:1012
+#: wxReader.py:1029
 msgid "Potato"
 msgstr ""
 
-#: wxReader.py:1013
+#: wxReader.py:1030
 msgid "Low"
 msgstr ""
 
-#: wxReader.py:1014
+#: wxReader.py:1031
 msgid "Balanced"
 msgstr ""
 
-#: wxReader.py:1015
+#: wxReader.py:1032
 msgid "Default"
 msgstr ""
 
-#: wxReader.py:1016
+#: wxReader.py:1033
 msgid "Performance"
 msgstr ""
 
-#: wxReader.py:1018
+#: wxReader.py:1035
 msgid "Memory Usage"
 msgstr ""
 
-#: wxReader.py:1020
+#: wxReader.py:1037
 msgid "&View"
 msgstr ""
 
-#: wxReader.py:1029
+#: wxReader.py:1046
 msgid "Previous Page"
 msgstr ""
 
-#: wxReader.py:1030
+#: wxReader.py:1047
 msgid "Next Page"
 msgstr ""
 
-#: wxReader.py:1031
+#: wxReader.py:1048
 msgid "&Go to Page..."
 msgstr ""
 
-#: wxReader.py:1036
+#: wxReader.py:1053
 msgid "External Control"
 msgstr ""
 
-#: wxReader.py:1042
+#: wxReader.py:1059
 msgid "&Find..."
 msgstr ""
 
-#: wxReader.py:1045
+#: wxReader.py:1062
 msgid "Show TOC Dialog..."
 msgstr ""
 
-#: wxReader.py:1047
+#: wxReader.py:1064
 msgid "&Navigate"
 msgstr ""
 
-#: wxReader.py:1053
+#: wxReader.py:1070
 msgid "Extract Page Text"
 msgstr ""
 
-#: wxReader.py:1056
+#: wxReader.py:1073
 msgid "Extract Page Images"
 msgstr ""
 
-#: wxReader.py:1061
+#: wxReader.py:1078
 msgid "Shader Settings..."
 msgstr ""
 
-#: wxReader.py:1066
+#: wxReader.py:1083
 msgid "None / Turn Off"
 msgstr ""
 
-#: wxReader.py:1111
+#: wxReader.py:1128
 msgid "Use Effect Group..."
 msgstr ""
 
-#: wxReader.py:1113
+#: wxReader.py:1130
 msgid "&Process"
 msgstr ""
 
-#: wxReader.py:1118 wxReaderDialog.py:1735 wxReaderDialog.py:1786
+#: wxReader.py:1135 wxReaderDialog.py:1735 wxReaderDialog.py:1786
 msgid "Off"
 msgstr ""
 
-#: wxReader.py:1119
+#: wxReader.py:1136
 msgid "Focus Band"
 msgstr ""
 
-#: wxReader.py:1120
+#: wxReader.py:1137
 msgid "Focus Curtain"
 msgstr ""
 
-#: wxReader.py:1127
+#: wxReader.py:1144
 msgid "Mouse Control"
 msgstr ""
 
-#: wxReader.py:1128
+#: wxReader.py:1145
 msgid "Keyboard Control"
 msgstr ""
 
-#: wxReader.py:1134
+#: wxReader.py:1152
 msgid "Help and Settings..."
 msgstr ""
 
-#: wxReader.py:1136
+#: wxReader.py:1154
 msgid "&Accessibility"
 msgstr ""
 
-#: wxReader.py:1140
+#: wxReader.py:1158
 msgid "&About"
 msgstr ""
 
-#: wxReader.py:1141
+#: wxReader.py:1159
 msgid "&Info"
 msgstr ""
 
-#: wxReader.py:1144
+#: wxReader.py:1162
 msgid "Check for Updates..."
 msgstr ""
 
-#: wxReader.py:1149
+#: wxReader.py:1167
 msgid "&Help Topics"
 msgstr ""
 
-#: wxReader.py:1679
+#: wxReader.py:1698
 msgid "Need at least 2 tabs to split."
 msgstr ""
 
-#: wxReader.py:2122
+#: wxReader.py:2043
+msgid "Failed to save Quick Access."
+msgstr ""
+
+#: wxReader.py:2056
+msgid "Select a folder"
+msgstr ""
+
+#: wxReader.py:2062
+msgid "Folder already in Quick Access."
+msgstr ""
+
+#: wxReader.py:2064
+msgid "Add to Quick Access?"
+msgstr ""
+
+#: wxReader.py:2064 wxReader.py:2075 wxReaderDialog.py:191
+#: wxReaderDialog.py:1083 wxReaderDialog.py:1638 wxReaderDialog.py:1865
+msgid "Confirm"
+msgstr ""
+
+#: wxReader.py:2075
+msgid "Remove from Quick Access?"
+msgstr ""
+
+#: wxReader.py:2084
+msgid "Folder not found."
+msgstr ""
+
+#: wxReader.py:2194
 msgid "Copy filename"
 msgstr ""
 
-#: wxReader.py:2123
+#: wxReader.py:2195
 msgid "Copy path"
 msgstr ""
 
-#: wxReader.py:2125
+#: wxReader.py:2197
 msgid "Properties"
 msgstr ""
 
-#: wxReader.py:2129
+#: wxReader.py:2201
 msgid "Unable to open clipboard"
 msgstr ""
 
-#: wxReader.py:2163
+#: wxReader.py:2235
 msgid "Unable to open properties"
 msgstr ""
 
-#: wxReader.py:2269 wxReaderDialog.py:490
+#: wxReader.py:2341 wxReaderDialog.py:490
 msgid "Page"
 msgstr ""
 
-#: wxReader.py:2274
+#: wxReader.py:2346
 msgid "<No text found on visible pages.>"
 msgstr ""
 
-#: wxReader.py:2283
+#: wxReader.py:2355
 msgid "Failed to extract text:"
 msgstr ""
 
-#: wxReader.py:2315
+#: wxReader.py:2387
 msgid "Error extracting images:"
 msgstr ""
 
-#: wxReader.py:2322
+#: wxReader.py:2394
 msgid "No images found on the visible page(s)."
 msgstr ""
 
-#: wxReader.py:2375
+#: wxReader.py:2447
 msgid "Enter page number"
 msgstr ""
 
-#: wxReader.py:2385
+#: wxReader.py:2457
 msgid "Page number out of range."
 msgstr ""
 
-#: wxReader.py:2387
+#: wxReader.py:2459
 msgid "Invalid number."
 msgstr ""
 
-#: wxReader.py:2441
+#: wxReader.py:2523
 msgid "Numbers must be between 0 and 999."
 msgstr ""
 
-#: wxReader.py:2443
+#: wxReader.py:2525
 msgid "Please enter integers only."
 msgstr ""
 
-#: wxReader.py:2605 wxReader.py:2750
+#: wxReader.py:2688 wxReader.py:2865
 msgid "Restart is required."
 msgstr ""
 
@@ -441,25 +478,20 @@ msgstr ""
 msgid "Clear Key"
 msgstr ""
 
-#: wxReaderDialog.py:128
+#: wxReaderDialog.py:128 wxReaderNavCircle.py:203
 msgid "Reset Defaults"
 msgstr ""
 
-#: wxReaderDialog.py:130 wxReaderDialog.py:1264
+#: wxReaderDialog.py:130 wxReaderDialog.py:1264 wxReaderNavCircle.py:223
 msgid "Save"
 msgstr ""
 
-#: wxReaderDialog.py:131 wxReaderView.py:1271
+#: wxReaderDialog.py:131 wxReaderNavCircle.py:142 wxReaderNavCircle.py:224
 msgid "Cancel"
 msgstr ""
 
 #: wxReaderDialog.py:191
 msgid "Reset all shortcuts to default?"
-msgstr ""
-
-#: wxReaderDialog.py:191 wxReaderDialog.py:1083 wxReaderDialog.py:1638
-#: wxReaderDialog.py:1865
-msgid "Confirm"
 msgstr ""
 
 #: wxReaderDialog.py:201
@@ -476,6 +508,7 @@ msgstr ""
 
 #: wxReaderDialog.py:236 wxReaderDialog.py:325 wxReaderDialog.py:394
 #: wxReaderDialog.py:870 wxReaderDialog.py:924 wxReaderDialog.py:1419
+#: wxReaderLibrary.py:552
 msgid "Close"
 msgstr ""
 
@@ -547,7 +580,7 @@ msgstr ""
 msgid "Context Snippet"
 msgstr ""
 
-#: wxReaderDialog.py:496 wxReaderLibrary.py:511
+#: wxReaderDialog.py:496 wxReaderLibrary.py:723
 msgid "Ready"
 msgstr ""
 
@@ -807,117 +840,133 @@ msgstr ""
 msgid "Reset"
 msgstr ""
 
-#: wxReaderLibrary.py:456
+#: wxReaderLibrary.py:538 wxReaderLibrary.py:724
+msgid "Cache Manager"
+msgstr ""
+
+#: wxReaderLibrary.py:543
+msgid "Cache limit:"
+msgstr ""
+
+#: wxReaderLibrary.py:549
+msgid "Clear Cache"
+msgstr ""
+
+#: wxReaderLibrary.py:563
+msgid "Disk cache:"
+msgstr ""
+
+#: wxReaderLibrary.py:569 wxReaderLibrary.py:577
+msgid "Cache Error"
+msgstr ""
+
+#: wxReaderLibrary.py:666
 msgid "wxReader Gallery"
 msgstr ""
 
-#: wxReaderLibrary.py:482
+#: wxReaderLibrary.py:694
 msgid "Name (A-Z)"
 msgstr ""
 
-#: wxReaderLibrary.py:482
+#: wxReaderLibrary.py:694
 msgid "Name (Z-A)"
 msgstr ""
 
-#: wxReaderLibrary.py:483
+#: wxReaderLibrary.py:695
 msgid "Modified (Newest First)"
 msgstr ""
 
-#: wxReaderLibrary.py:483
+#: wxReaderLibrary.py:695
 msgid "Modified (Oldest First)"
 msgstr ""
 
-#: wxReaderLibrary.py:488
+#: wxReaderLibrary.py:700
 msgid "Sort by: "
 msgstr ""
 
-#: wxReaderLibrary.py:497
+#: wxReaderLibrary.py:709
 msgid "Stay on top"
 msgstr ""
 
-#: wxReaderLibrary.py:557
+#: wxReaderLibrary.py:773
 msgid "Scanning directory..."
 msgstr ""
 
-#: wxReaderLibrary.py:598
+#: wxReaderLibrary.py:818
 msgid "Scan Error"
 msgstr ""
 
-#: wxReaderLibrary.py:610
+#: wxReaderLibrary.py:832
 #, python-brace-format
 msgid "Found {} files. Creating thumbnails..."
 msgstr ""
 
-#: wxReaderLibrary.py:616 wxReaderLibrary.py:682
+#: wxReaderLibrary.py:838 wxReaderLibrary.py:906
 msgid "Done."
 msgstr ""
 
-#: wxReaderLibrary.py:678
+#: wxReaderLibrary.py:902
 msgid "Loading thumbnails..."
 msgstr ""
 
-#: wxReaderUpdater.py:53
+#: wxReaderNavCircle.py:59 wxReaderNavCircle.py:243
+msgid "Unavailable"
+msgstr ""
+
+#: wxReaderNavCircle.py:182
+msgid "Nav Circle Settings"
+msgstr ""
+
+#: wxReaderNavCircle.py:200
+msgid "Replace"
+msgstr ""
+
+#: wxReaderNavCircle.py:205
+msgid "Fast"
+msgstr ""
+
+#: wxReaderNavCircle.py:205
+msgid "Medium"
+msgstr ""
+
+#: wxReaderNavCircle.py:205
+msgid "Slow"
+msgstr ""
+
+#: wxReaderNavCircle.py:217
+msgid "Hold Time"
+msgstr ""
+
+#: wxReaderUpdater.py:56
 msgid "Failed to check for updates."
 msgstr ""
 
-#: wxReaderUpdater.py:68
+#: wxReaderUpdater.py:71
 msgid "You are using the latest version."
 msgstr ""
 
-#: wxReaderUpdater.py:73
+#: wxReaderUpdater.py:76
 msgid "Update Available"
 msgstr ""
 
-#: wxReaderUpdater.py:87
+#: wxReaderUpdater.py:90
 msgid "A new version is available!"
 msgstr ""
 
-#: wxReaderUpdater.py:91
+#: wxReaderUpdater.py:94
 #, python-brace-format
 msgid "Current: v{current}  ➜  New: v{new}"
 msgstr ""
 
-#: wxReaderUpdater.py:100
+#: wxReaderUpdater.py:103
 msgid "Release Notes:"
 msgstr ""
 
-#: wxReaderUpdater.py:110
+#: wxReaderUpdater.py:113
 msgid "Ignore"
 msgstr ""
 
-#: wxReaderUpdater.py:111
+#: wxReaderUpdater.py:114
 msgid "View Release Page"
-msgstr ""
-
-#: wxReaderView.py:298
-msgid "Nav Up"
-msgstr ""
-
-#: wxReaderView.py:299
-msgid "Nav Down"
-msgstr ""
-
-#: wxReaderView.py:300
-msgid "Single P"
-msgstr ""
-
-#: wxReaderView.py:301
-msgid "Double P"
-msgstr ""
-
-#: wxReaderView.py:302
-msgid "Zoom In"
-msgstr ""
-
-#: wxReaderView.py:303
-msgid "Zoom Out"
-msgstr ""
-
-#: wxReaderView.py:304
-msgid "Fit Page"
-msgstr ""
-
-#: wxReaderView.py:305
-msgid "Fit Width"
 msgstr ""
 
