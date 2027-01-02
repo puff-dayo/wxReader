@@ -130,6 +130,26 @@ li::before {
   color: var(--muted);
 }
 
+#features .feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+}
+#features .feature-group {
+  min-width: 0;
+}
+#features .feature-group h3 {
+  margin: 0 0 4px;
+}
+#features .feature-group ul {
+  margin: 0;
+  padding-inline-start: 1.25em;
+}
+#features .feature-group li {
+  margin: 2px 0;
+  line-height: 1.4;
+}
+
 .downloads {
   display: flex;
   gap: 8px;
@@ -204,5 +224,10 @@ figcaption {
 
   .portrait-shot img {
     max-height: none;
+  }
+
+  #features .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 }

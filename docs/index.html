@@ -3,70 +3,107 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>wxReader</title>
+  <meta name="description" content="wxReader is a lightweight, open-source comic, manga and PDF reader with customizable controls, GLSL page effects and reading aids." />
+  <title>wxReader — Comic and PDF Reader</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="container">
     <header class="hero">
       <h1>wxReader</h1>
-      <nav>
-        <a href="index.html">> Download</a>
-        <a href="screenshots.html">> Screenshots</a>
-        <a href="https://github.com/puff-dayo/wxReader">> GitHub Repo</a>
+      <nav aria-label="Main navigation">
+        <a href="#download">&gt; Download</a>
+        <a href="screenshots.html">&gt; Screenshots</a>
+        <a href="https://github.com/puff-dayo/wxReader">&gt; GitHub Repo</a>
       </nav>
-      <p></p>
-      <p>
-        An open-source lightweight reader for comic, manga, and magazine reading in zip, pdf, ePub, and more.
-        Built with wxPython, PyMuPDF, OpenGL, libvips, and Python.
-        It is compiled by Nuitka and distributed as a portable Windows app.
+      <p style="margin-top: 16px">
+        An open-source, lightweight desktop reader for comics, manga and PDF documents.
+        Customize your reading experience with flexible page layouts, mouse shortcuts,
+        reading aids and programmable page effects.
       </p>
-      <p>
-        Language support currently: en_US, ja_JP, zh_SG, zh_HK and zh_TW.
-        Machine translation was used as an auxiliary tool for translations into languages other than English.
-      </p>
+      <p>Distributed as a portable Windows application.</p>
     </header>
-
-    <section class="card">
+    <section class="card" id="download">
       <h2>Latest release</h2>
-
-      <p>
-        <strong>Version:</strong>
-        <span id="release-version">Loading...</span>
-      </p>
-
-      <p>
-        <strong>Release date:</strong>
-        <span id="release-date">Loading...</span>
-      </p>
-
-      <p>
-        <strong>Downloads:</strong>
-        <span id="release-downloads">Loading...</span>
-      </p>
-
+      <div aria-live="polite">
+        <p><strong>Version:</strong> <span id="release-version">See GitHub</span></p>
+        <p><strong>Release date:</strong> <span id="release-date">See GitHub</span></p>
+        <p><strong>Latest release asset downloads:</strong> <span id="release-downloads">Unavailable</span></p>
+      </div>
+      <p>Windows 10 (>1809) or Windows 11, x64.</p>
       <div id="download-links" class="downloads">
-        Loading download links...
+        <a class="button" href="https://github.com/puff-dayo/wxReader/releases/latest">Download on GitHub</a>
+      </div>
+      <p><a class="button" id="release-notes-link" href="https://github.com/puff-dayo/wxReader/releases/latest">&gt; Release notes</a>
+        <a class="button" href="https://github.com/puff-dayo/wxReader/releases">&gt; All releases</a></p>
+      <details>
+        <summary>Upgrading from an older version</summary>
+        <p>Back up and copy your wxReader.cfg, wxReaderLibrary.db and pswd.txt files to the new unzipped portable folder.</p>
+        <p>You (probably) can also just unzip and overwrite existing files in the old folder between minor versions, but not from major versions like v1.6 to v2.0.</p>
+      </details>
+    </section>
+    <section class="card" id="features">
+      <h2>Features</h2>
+      <div class="feature-grid">
+        <div class="feature-group">
+          <h3>Reading</h3>
+          <ul>
+            <li>ZIP comics, manga and PDF documents</li>
+            <li>Two-page spreads with blank-page padding</li>
+            <li>Gallery mode for a quick overview</li>
+            <li>Optional multi-tab reading</li>
+          </ul>
+        </div>
+        <div class="feature-group">
+          <h3>Visual</h3>
+          <ul>
+            <li>Light mode and dark mode</li>
+            <li>Built-in and user-defined GLSL fragment shader effects</li>
+            <li>Custom page effect groups</li>
+          </ul>
+        </div>
+        <div class="feature-group">
+          <h3>Controls</h3>
+          <ul>
+            <li>Reading ruler for accessibility</li>
+            <li>Mouse shortcut wheel (hold the right mouse button and drag)</li>
+            <li>Optional hands-free external controllers</li>
+          </ul>
+        </div>
+        <div class="feature-group">
+          <h3>Management</h3>
+          <ul>
+            <li>Password book for password-protected ZIP archives</li>
+          </ul>
+        </div>
       </div>
     </section>
-
     <section class="card">
-      <h2>Features</h2>
+      <h2>Optional external controllers</h2>
       <ul>
-        <li>Two-page spread support with blank-page padding</li>
-        <li>Gallery mode for a quick overview</li>
-        <li>Light mode and dark mode</li>
-        <li>Mouse quick-action wheel</li>
-        <li>Multi-tab reading</li>
-        <li>Custom GLSL shader effects and effect groups</li>
-        <li>(Optional) voice and webcam eye-gesture controllers</li>
+        <li><b>wxReaderVoiceCtrl:</b> offline voice command recognition.</li>
+        <li><b>wxReaderEyeTrackCtrl:</b> offline webcam-based eye movement and blinking gesture recognition.</li>
       </ul>
-      <p>
-        <a href="https://github.com/puff-dayo/wxReader/releases/tag/v1.3.6">> Download External Controllers</a>
-      </p>
+      <p>Windows x64 builds; see the controller release for CPU requirements.</p>
+      <div class="downloads">
+        <a class="button" href="https://github.com/puff-dayo/wxReader/releases/download/v1.3.6/wxReaderVoiceCtrl_msvc_avx2_x64.zip">Download VoiceCtrl (AVX2)</a>
+        <a class="button" href="https://github.com/puff-dayo/wxReader/releases/download/v1.3.6/wxReaderEyeTrackCtrl_pyi_x64.zip">Download EyeTrackCtrl</a>
+        <a class="button" href="https://github.com/puff-dayo/wxReader/releases/tag/v1.3.6">&gt; Controller release</a>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Legacy Linux build</h2>
+      <p>Linux is currently unmaintained. The older v1.3.9 build remains available for Debian 13 (amd64).</p>
+      <a class="button" href="https://github.com/puff-dayo/wxReader/releases/download/v1.3.9/wxReader_v1.3.9_debian13_amd64.zip">Download v1.3.9 for Debian 13</a>
+    </section>
+    <section class="card">
+      <h2>About</h2>
+      <p>Built with wxPython, PyMuPDF, OpenGL, libvips and Python, and compiled with Nuitka.</p>
+      <p>Languages: English, Japanese, Singapore Chinese and Taiwan Chinese.</p>
+      <p>Machine translation assists the non-English translations.</p>
+      <p>For usage instructions, see Menubar -> Info -> Help Topic in wxReader.</p>
     </section>
   </main>
-
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

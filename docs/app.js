@@ -6,76 +6,38 @@ async function loadLatestRelease() {
   const dateEl = document.getElementById("release-date");
   const downloadsEl = document.getElementById("release-downloads");
   const linksEl = document.getElementById("download-links");
+  const notesEl = document.getElementById("release-notes-link");
+  if (!versionEl || !dateEl || !downloadsEl || !linksEl) return;
 
   try {
     const response = await fetch(
       `https://api.github.com/repos/${owner}/${repo}/releases/latest`
     );
-
-    if (!response.ok) {
-      throw new Error(`GitHub API error: ${response.status}`);
-    }
-
+    if (!response.ok) throw new Error(`GitHub API error: ${response.status}`);
     const release = await response.json();
-
-    versionEl.textContent = release.name || release.tag_name;
-
-    const publishedDate = new Date(release.published_at);
-    dateEl.textContent = publishedDate.toLocaleDateString(undefined, {
-      year: "numeric",
-      month: "long",
-      day: "numeric"
-    });
-
     const assets = release.assets || [];
-    const totalDownloads = assets.reduce(
-      (total, asset) => total + (asset.download_count || 0),
-      0
-    );
-
-    downloadsEl.textContent = totalDownloads.toLocaleString();
-
-    if (assets.length === 0) {
-      linksEl.innerHTML = `
-        <a class="button" href="${release.html_url}">
-          Open release page
-        </a>
-      `;
-      return;
-    }
-
-    linksEl.innerHTML = assets
-      .map(asset => {
-        return `
-          <a class="button" href="${asset.browser_download_url}">
-            Download ${escapeHtml(asset.name)}
-          </a>
-        `;
-      })
-      .join("");
+    versionEl.textContent = release.name || release.tag_name;
+    dateEl.textContent = new Date(release.published_at).toLocaleDateString(undefined, {
+      year: "numeric", month: "long", day: "numeric"
+    });
+    downloadsEl.textContent = assets.reduce(
+      (total, asset) => total + (asset.download_count || 0), 0
+    ).toLocaleString();
+    if (notesEl) notesEl.href = release.html_url;
+    const links = assets.map(asset => {
+      const link = document.createElement("a");
+      link.className = "button";
+      link.href = asset.browser_download_url;
+      link.textContent = `Download ${asset.name}`;
+      return link;
+    });
+    if (links.length) linksEl.replaceChildren(...links);
   } catch (error) {
-    versionEl.textContent = "Unavailable";
-    dateEl.textContent = "Unavailable";
+    versionEl.textContent = "See GitHub";
+    dateEl.textContent = "See GitHub";
     downloadsEl.textContent = "Unavailable";
-    linksEl.innerHTML = `
-      <a class="button" href="https://github.com/${owner}/${repo}/releases">
-        View releases on GitHub
-      </a>
-    `;
     console.error(error);
   }
-}
-
-function escapeHtml(text) {
-  return text.replace(/[&<>"']/g, char => {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    }[char];
-  });
 }
 
 loadLatestRelease();
