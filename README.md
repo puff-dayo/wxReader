@@ -31,7 +31,7 @@ Build/run from source: see below.
    2. [wxReaderVoiceCtrl](https://github.com/puff-dayo/wxReader/releases/download/v1.3.6/wxReaderVoiceCtrl_msvc_avx2_x64.zip)
    3. [wxReaderEyeTrackCtrl](https://github.com/puff-dayo/wxReader/releases/download/v1.3.6/wxReaderEyeTrackCtrl_pyi_x64.zip)
 
-3. Upgrade from older portable versions: simply copy the `wxReader.cfg` and `pswd.txt` files containing all user settings to the folder of a new version. You (probably) can also just unzip and overwrite existing files in the old folder between minor versions, but NOT from major versions like v1.6 to v2.0.
+3. Upgrade from older portable versions: simply copy the `wxReaderLibrary.db`, `wxReader.cfg` and `pswd.txt` files containing all user settings to the folder of a new version. You (probably) can also just unzip and overwrite existing files in the old folder between minor versions, but NOT from major versions like v1.6 to v2.0.
 
 ### Linux (unmaintained)
 
