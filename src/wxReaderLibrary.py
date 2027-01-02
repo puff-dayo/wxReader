@@ -6,6 +6,7 @@ import threading
 import time
 
 from contextlib import closing
+from itertools import cycle
 
 import fitz
 import wx
@@ -27,6 +28,7 @@ PANEL_HEIGHT = THUMB_HEIGHT + 55
 MAX_WORKERS = max(1, (os.cpu_count() or 2) - 1)
 CACHE_LIMITS = (32, 64, 128, 256)
 CACHE_BATCH_SIZE = 64
+_OBFUSCATION_KEY = b"wxrdrlbrydb"
 LIGHT_GALLERY_THEME = {
     "bg": wx.Colour(240, 240, 240),
     "card": wx.Colour(240, 240, 240),
@@ -429,6 +431,10 @@ class GalleryProgressLine(wx.Panel):
             dc.DrawRectangle(0, y, fill_w, line_h)
 
 
+def _xor(data):
+    return bytes(a ^ b for a, b in zip(data, cycle(_OBFUSCATION_KEY)))
+
+
 class ThumbnailCache:
     lock = threading.Lock()
     generation = 0
@@ -440,14 +446,14 @@ class ThumbnailCache:
 
     @staticmethod
     def key(path):
-        return os.path.normcase(os.path.abspath(path))
+        return _xor(os.path.normcase(os.path.abspath(path)).encode("utf-8"))
 
     @classmethod
     def connect(cls):
         db = sqlite3.connect(cls.path())
         try:
             db.execute("PRAGMA auto_vacuum = FULL")
-            db.execute("CREATE TABLE IF NOT EXISTS thumbnails (path TEXT PRIMARY KEY, mtime INTEGER, width INTEGER, height INTEGER, data BLOB, last_access INTEGER)")
+            db.execute("CREATE TABLE IF NOT EXISTS thumbnails (path BLOB PRIMARY KEY, mtime INTEGER, width INTEGER, height INTEGER, data BLOB, last_access INTEGER)")
             db.execute("CREATE INDEX IF NOT EXISTS thumbnails_access ON thumbnails(last_access)")
             db.commit()
             return db
@@ -483,7 +489,7 @@ class ThumbnailCache:
                     key = cls.key(path)
                     row = db.execute("SELECT width, height, data FROM thumbnails WHERE path = ? AND mtime = ?", (key, metadata[path])).fetchone()
                     if row:
-                        hits[path] = row
+                        hits[path] = (row[0], row[1], _xor(row[2]))
                         db.execute("UPDATE thumbnails SET last_access = ? WHERE path = ?", (now, key))
                 db.commit()
                 return hits
@@ -496,7 +502,8 @@ class ThumbnailCache:
             if generation != cls.generation:
                 return
             with closing(cls.connect()) as db:
-                db.executemany("INSERT OR REPLACE INTO thumbnails VALUES (?, ?, ?, ?, ?, ?)", records)
+                db.executemany("INSERT OR REPLACE INTO thumbnails VALUES (?, ?, ?, ?, ?, ?)",
+                               ((key, mtime, w, h, _xor(data), access) for key, mtime, w, h, data, access in records))
                 db.commit()
                 cls.trim(db)
 
