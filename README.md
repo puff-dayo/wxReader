@@ -9,7 +9,7 @@ For a comfortable reading experience, it provides a mouse shortcut wheel (on hol
 Project webpage and screenshots: https://puff-dayo.github.io/wxReader/
 
 **-> Download link <-**
-<br>wxReader v2.1.1 for [Windows10+](https://github.com/puff-dayo/wxReader/releases) (>1809)
+<br>wxReader v2.1.2 for [Windows10+](https://github.com/puff-dayo/wxReader/releases) (>1809)
 <br>wxReader v1.3.9 for [Debian13](https://github.com/puff-dayo/wxReader/releases/download/v1.3.9/wxReader_v1.3.9_debian13_amd64.zip)
 <br>external controllers for [Windows10+_avx2](https://github.com/puff-dayo/wxReader/releases/tag/v1.3.6) (>1809)
 
