@@ -456,16 +456,32 @@ class MainFrame(wx.Frame):
         self.files_panel = wx.Panel(self.sidebar_nb)
         files_sizer = wx.BoxSizer(wx.VERTICAL)
 
-        # 2.1 Buttons
+        self.quick_access_paths = cfg.get("quick_access", []) or []
+        quick_panel = wx.Panel(self.files_panel)
+        quick_sizer = wx.BoxSizer(wx.VERTICAL)
+        quick_toolbar = wx.BoxSizer(wx.HORIZONTAL)
+        self.btn_quick_add = wx.Button(quick_panel, label=" + ", style=wx.BU_EXACTFIT)
+        self.btn_quick_remove = wx.Button(quick_panel, label=" × ", style=wx.BU_EXACTFIT)
+        quick_toolbar.Add(wx.StaticText(quick_panel, label=_("Quick Access")), 1, wx.ALIGN_CENTER_VERTICAL)
+        quick_toolbar.Add(self.btn_quick_add, 0, wx.RIGHT, 4)
+        quick_toolbar.Add(self.btn_quick_remove, 0)
+        self.quick_list = wx.ListBox(quick_panel, choices=self.quick_access_paths, style=wx.LB_SINGLE | wx.LB_HSCROLL | wx.LB_NEEDED_SB)
+        quick_sizer.Add(quick_toolbar, 0, wx.EXPAND | wx.ALL, 5)
+        quick_sizer.Add(self.quick_list, 1, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 5)
+        quick_panel.SetSizer(quick_sizer)
+        files_sizer.Add(quick_panel, 1, wx.EXPAND)
+
+        browser_panel = wx.Panel(self.files_panel)
+        browser_sizer = wx.BoxSizer(wx.VERTICAL)
         btn_sizer = wx.GridSizer(1, 3, 0, 5)
 
-        self.btn_go_up = wx.Button(self.files_panel, label=_("Dir Up"))
+        self.btn_go_up = wx.Button(browser_panel, label=_("Dir Up"))
         self.btn_go_up.SetBitmap(get_icon(wx.ART_GO_UP))
 
-        self.btn_sync_file = wx.Button(self.files_panel, label=_("Locate"))
+        self.btn_sync_file = wx.Button(browser_panel, label=_("Locate"))
         self.btn_sync_file.SetBitmap(get_icon(wx.ART_HELP_PAGE))
 
-        self.btn_open_library = wx.Button(self.files_panel, label=_("Gallery"))
+        self.btn_open_library = wx.Button(browser_panel, label=_("Gallery"))
         self.btn_open_library.SetBitmap(get_icon_v2(wx.ART_FIND))
 
         for btn in [self.btn_go_up, self.btn_sync_file, self.btn_open_library]:
@@ -475,14 +491,16 @@ class MainFrame(wx.Frame):
         btn_sizer.Add(self.btn_sync_file, 0, wx.EXPAND)
         btn_sizer.Add(self.btn_open_library, 0, wx.EXPAND)
 
-        files_sizer.Add(btn_sizer, 0, wx.EXPAND | wx.ALL, 5)
+        browser_sizer.Add(btn_sizer, 0, wx.EXPAND | wx.ALL, 3)
 
         # 2.2 Directory control
-        self.dir_ctrl = wx.GenericDirCtrl(self.files_panel, dir=os.getcwd(), filter=SUPPORTED_WILDCARDS,
+        self.dir_ctrl = wx.GenericDirCtrl(browser_panel, dir=os.getcwd(), filter=SUPPORTED_WILDCARDS,
                                           style=wx.DIRCTRL_SHOW_FILTERS | wx.DIRCTRL_3D_INTERNAL)
         self.dir_tree = self.dir_ctrl.GetTreeCtrl()
 
-        files_sizer.Add(self.dir_ctrl, 1, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 0)
+        browser_sizer.Add(self.dir_ctrl, 1, wx.EXPAND)
+        browser_panel.SetSizer(browser_sizer)
+        files_sizer.Add(browser_panel, 4, wx.EXPAND)
         self.files_panel.SetSizer(files_sizer)
 
         self.sidebar_nb.AddPage(self.files_panel, _("File Browser"))
@@ -669,6 +687,10 @@ class MainFrame(wx.Frame):
         self.fv_listbox.Bind(wx.EVT_LISTBOX_DCLICK, self.on_fv_item_activated)
         self.fv_listbox.Bind(wx.EVT_MOTION, self.on_fv_hover)
         self.dir_tree.Bind(wx.EVT_TREE_ITEM_RIGHT_CLICK, self.on_dir_tree_context_menu)
+        self.dir_tree.Bind(wx.EVT_LEFT_DOWN, self.on_dir_tree_left_down)
+        self.quick_list.Bind(wx.EVT_LISTBOX, self.on_quick_access)
+        self.btn_quick_add.Bind(wx.EVT_BUTTON, self.on_quick_add)
+        self.btn_quick_remove.Bind(wx.EVT_BUTTON, self.on_quick_remove)
         self.fv_listbox.Bind(wx.EVT_RIGHT_UP, self.on_fv_context_menu)
         self.fv_search.Bind(wx.EVT_TEXT, self.on_fv_search_text)
         self.fv_search.Bind(wx.EVT_TEXT_ENTER, self.on_fv_search_enter)
@@ -2007,6 +2029,59 @@ class MainFrame(wx.Frame):
 
         dlg.Show()
 
+    def _save_quick_access(self):
+        cfg = load_config()
+        cfg["quick_access"] = self.quick_access_paths
+        if not save_config(cfg):
+            show_toast(self, _("Failed to save Quick Access."), True)
+
+    def on_dir_tree_left_down(self, evt):
+        item, flags = self.dir_tree.HitTest(evt.GetPosition())
+        if not item.IsOk():
+            self.dir_tree.Unselect()
+        evt.Skip()
+
+    def on_quick_add(self, evt):
+        path = self.dir_ctrl.GetPath() if self.dir_tree.GetSelection().IsOk() else ""
+        if os.path.isfile(path):
+            path = os.path.dirname(path)
+        if not os.path.isdir(path):
+            with wx.DirDialog(self, _("Select a folder"), style=wx.DD_DEFAULT_STYLE | wx.DD_DIR_MUST_EXIST) as dlg:
+                if dlg.ShowModal() != wx.ID_OK:
+                    return
+                path = dlg.GetPath()
+        path = os.path.abspath(path)
+        if any(os.path.normcase(p) == os.path.normcase(path) for p in self.quick_access_paths):
+            show_toast(self, _("Folder already in Quick Access."))
+            return
+        if wx.MessageBox(_("Add to Quick Access?") + "\n" + path, _("Confirm"), wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION, self) != wx.YES:
+            return
+        self.quick_access_paths.append(path)
+        self.quick_list.Append(path)
+        self._save_quick_access()
+
+    def on_quick_remove(self, evt):
+        index = self.quick_list.GetSelection()
+        if index == wx.NOT_FOUND:
+            return
+        path = self.quick_access_paths[index]
+        if wx.MessageBox(_("Remove from Quick Access?") + "\n" + path, _("Confirm"), wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION, self) != wx.YES:
+            return
+        self.quick_access_paths.pop(index)
+        self.quick_list.Delete(index)
+        self._save_quick_access()
+
+    def on_quick_access(self, evt):
+        path = self.quick_access_paths[evt.GetSelection()]
+        if not os.path.isdir(path):
+            show_toast(self, _("Folder not found.") + "\n" + path, True)
+            return
+        self.dir_ctrl.SetPath(path)
+        self.current_folder_path = path
+        self._file_browser_sync_pending = False
+        self._folder_list_dirty = True
+        self._populate_folder_view_list()
+
     def on_nav_go_up(self, evt):
         current_path = self.dir_ctrl.GetPath()
         if not current_path:
@@ -2818,6 +2893,7 @@ class MainFrame(wx.Frame):
                 "zoom_mode": v.zoom_mode if v else PDFView.ZOOM_FIT_PAGE,
                 "epub_font_size": self.epub_font_size,
                 "recent_files": self.recent_files,
+                "quick_access": self.quick_access_paths,
                 "last_file": last_file,
                 "last_files": last_files,
                 "file_progress": self.file_progress,
