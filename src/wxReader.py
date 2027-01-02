@@ -45,6 +45,7 @@ from wxReaderProvider import (PdfContentProvider, ArchiveContentProvider,
 from wxReaderString import *
 from wxReaderKeyBinds import DEFAULT_KEYBINDS, get_menu_label
 from wxReaderView import PDFView, MEMORY_PROFILES
+from wxReaderNavCircle import NavCircleDialog, load_radial_settings
 from wxReaderToast import show_toast
 from wxReaderExtCtrl import ControlServer
 from wxReaderShellMenu import show_shell_context_menu
@@ -379,6 +380,7 @@ class MainFrame(wx.Frame):
     def __init__(self, lang=wx.LANGUAGE_ENGLISH):
         cfg = load_config()
 
+        self.nav_circle = load_radial_settings(cfg)
         self.keybinds = DEFAULT_KEYBINDS.copy()
         if "keybinds" in cfg:
             self.keybinds.update(cfg["keybinds"])
@@ -899,6 +901,9 @@ class MainFrame(wx.Frame):
         self.id_key_binds_editor = wx.NewIdRef()
         _add_item(m_file, self.id_key_binds_editor, _("Preferences"))
 
+        self.id_nav_circle = wx.NewIdRef()
+        _add_item(m_file, self.id_nav_circle, _("Nav Circle Settings..."))
+
         m_lang = wx.Menu()
         self.id_lang_enus = wx.NewIdRef()
         self.id_lang_zhsg = wx.NewIdRef()
@@ -1143,7 +1148,8 @@ class MainFrame(wx.Frame):
             self.Bind(wx.EVT_MENU, functools.partial(self._on_ruler_input, input_mode=input_mode), item)
         self.ruler_input_items[self.reading_ruler["input"]].Check(True)
         m_accessibility.AppendSeparator()
-        item = m_accessibility.Append(wx.ID_ANY, _("Help and Settings..."))
+        self.id_ruler_settings = wx.NewIdRef()
+        item = m_accessibility.Append(self.id_ruler_settings, _("Help and Settings..."))
         self.Bind(wx.EVT_MENU, self._on_ruler_settings, item)
         self.menubar.Append(m_accessibility, _("&Accessibility"))
 
@@ -1172,6 +1178,7 @@ class MainFrame(wx.Frame):
         self.Bind(wx.EVT_MENU, self.on_open_pswdmng, id=self.id_pswdmng)
         self.Bind(wx.EVT_MENU, self.on_toggle_dark_mode, id=self.id_dark_mode)
         self.Bind(wx.EVT_MENU, self.on_edit_keys, id=self.id_key_binds_editor)
+        self.Bind(wx.EVT_MENU, self.on_edit_nav_circle, id=self.id_nav_circle)
         self.Bind(wx.EVT_MENU, lambda e: self.Close(), m_exit)
 
         self.Bind(wx.EVT_MENU, self.on_lang_change, id=self.id_lang_enus)
@@ -2452,6 +2459,16 @@ class MainFrame(wx.Frame):
                 show_toast(self, _("Invalid number."))
         dlg.Destroy()
 
+    def on_edit_nav_circle(self, evt):
+        dlg = NavCircleDialog(self, self.nav_circle)
+        msw_set_theme(dlg)
+        if dlg.ShowModal() == wx.ID_OK:
+            self.nav_circle = dlg.GetSettings()
+            cfg = load_config()
+            cfg["nav_circle"] = self.nav_circle
+            save_config(cfg)
+        dlg.Destroy()
+
     def on_edit_keys(self, evt):
         dlg = KeymapDialog(self, self.keybinds)
         msw_set_theme(dlg)
@@ -2901,6 +2918,7 @@ class MainFrame(wx.Frame):
                 "memory_profile": self.memory_profile_name,
                 "effect_group_state": self._effect_group_state_payload(),
                 "reading_ruler": dict(self.reading_ruler),
+                "nav_circle": self.nav_circle,
                 "epub_comic_mode": self.epub_comic_mode,
             }
             cfg.update(current_cfg)

@@ -11,6 +11,7 @@ import numpy as np
 import wx
 
 from wxReaderIcon import get_app_font
+from wxReaderNavCircle import RADIAL_HOLD_MS, draw_radial_menu, radial_items, menu_actions, menu_library, dispatch_radial_action
 from wxReaderProvider import ContentProvider
 
 
@@ -135,7 +136,6 @@ class PDFView(wx.ScrolledWindow):
         self.is_scroll_locked = False
 
         # Right-button radial menu
-        self._radial_hold_ms = 32
         self._radial_deadzone = 18
         self._radial_outer_radius = 182
         self._radial_inner_radius = 45
@@ -294,16 +294,7 @@ class PDFView(wx.ScrolledWindow):
             gc.DrawRectangle(0, bottom, w, h - bottom)
 
     def _build_radial_items(self):
-        return [
-            {"label": _("Nav Up"), "action": self.go_prev},
-            {"label": _("Nav Down"), "action": self.go_next},
-            {"label": _("Single P"), "action": lambda: self.set_mode(self.MODE_SINGLE)},
-            {"label": _("Double P"), "action": lambda: self.set_mode(self.MODE_TWO)},
-            {"label": _("Zoom In"), "action": self._radial_zoom_in},
-            {"label": _("Zoom Out"), "action": self._radial_zoom_out},
-            {"label": _("Fit Page"), "action": lambda: self.set_zoom_mode(self.ZOOM_FIT_PAGE)},
-            {"label": _("Fit Width"), "action": lambda: self.set_zoom_mode(self.ZOOM_FIT_WIDTH)},
-        ]
+        return radial_items(self.main_frame.nav_circle["actions"], menu_actions(menu_library(self.main_frame)))
 
     # --------------------------
     # public api
@@ -759,22 +750,6 @@ class PDFView(wx.ScrolledWindow):
         if self.HasCapture():
             self.ReleaseMouse()
 
-    def _radial_zoom_in(self):
-        self.set_zoom_mode(self.ZOOM_MANUAL)
-        self.zoom = min(self.MAX_ZOOM, self.zoom * 1.2)
-        self._refresh_layout()
-        self.Refresh()
-        if self.main_frame:
-            self.main_frame._update_ui()
-
-    def _radial_zoom_out(self):
-        self.set_zoom_mode(self.ZOOM_MANUAL)
-        self.zoom = max(self.MIN_ZOOM, self.zoom / 1.2)
-        self._refresh_layout()
-        self.Refresh()
-        if self.main_frame:
-            self.main_frame._update_ui()
-
     def _ensure_cache_zoom(self):
         if abs(self.zoom - self._last_cache_zoom) > 1e-9:
             self._bmp_cache.clear()
@@ -1196,109 +1171,8 @@ class PDFView(wx.ScrolledWindow):
                     dc.SetPen(wx.Pen(wx.Colour(200, 200, 200)))
                     dc.DrawRectangle(rect.x - ox, rect.y - oy, rect.width, rect.height)
 
-    @staticmethod
-    def _make_radial_sector_path(gc, cx, cy, inner_r, outer_r, a0_deg, a1_deg):
-        a0 = math.radians(-a0_deg)
-        a1 = math.radians(-a1_deg)
-
-        path = gc.CreatePath()
-
-        x0o = cx + math.cos(a0) * outer_r
-        y0o = cy + math.sin(a0) * outer_r
-        x1o = cx + math.cos(a1) * outer_r
-        y1o = cy + math.sin(a1) * outer_r
-
-        x1i = cx + math.cos(a1) * inner_r
-        y1i = cy + math.sin(a1) * inner_r
-        x0i = cx + math.cos(a0) * inner_r
-        y0i = cy + math.sin(a0) * inner_r
-
-        path.MoveToPoint(x0o, y0o)
-        path.AddArc(cx, cy, outer_r, a0, a1, False)
-        path.AddLineToPoint(x1i, y1i)
-        path.AddArc(cx, cy, inner_r, a1, a0, True)
-        path.CloseSubpath()
-
-        return path
-
-    def _draw_radial_menu(self, gc: wx.GraphicsContext):
-        cx = float(self._radial_center.x)
-        cy = float(self._radial_center.y)
-
-        items = self._radial_items
-        count = len(items)
-        if count == 0:
-            return
-
-        outer_r = float(self._radial_outer_radius)
-        inner_r = float(self._radial_inner_radius)
-        text_r = (outer_r + inner_r) / 2.0
-
-        font = get_app_font(2)
-        gc.SetFont(font, wx.Colour(245, 245, 245))
-
-        gc.SetPen(wx.Pen(wx.Colour(0, 0, 0, 0), 0))
-        gc.SetBrush(wx.Brush(wx.Colour(0, 0, 0, 60)))
-        gc.DrawEllipse(cx - outer_r - 4, cy - outer_r + 5, outer_r * 2, outer_r * 2)
-
-        sector_size = 360.0 / count
-        start_offset = -sector_size / 2.0
-
-        for i, item in enumerate(items):
-            a0 = start_offset + i * sector_size
-            a1 = a0 + sector_size
-
-            path = self._make_radial_sector_path(gc, cx, cy, inner_r, outer_r, a0, a1)
-
-            hovered = (i == self._radial_hover_index)
-
-            if hovered:
-                pen = wx.Pen(wx.Colour(255, 210, 110, 235), 2)
-                brush = wx.Brush(wx.Colour(255, 210, 110, 125))
-            else:
-                pen = wx.Pen(wx.Colour(235, 235, 235, 60), 1)
-                brush = wx.Brush(wx.Colour(52, 56, 64, 220))
-
-            gc.SetPen(pen)
-            gc.SetBrush(brush)
-            gc.FillPath(path)
-            gc.StrokePath(path)
-
-        gc.SetPen(wx.Pen(wx.Colour(255, 255, 255, 40), 1))
-        gc.SetBrush(wx.Brush(wx.Colour(28, 30, 36, 235)))
-        gc.DrawEllipse(cx - inner_r, cy - inner_r, inner_r * 2, inner_r * 2)
-
-        center_label = _("Cancel")
-        tw, th = gc.GetTextExtent(center_label)
-        gc.SetFont(font, wx.Colour(230, 230, 230))
-        gc.DrawText(center_label, cx - tw / 2, cy - th / 2)
-
-        gc.SetPen(wx.Pen(wx.Colour(255, 255, 255, 35), 1))
-        for i in range(count):
-            angle_deg = start_offset + i * sector_size
-            rad = math.radians(angle_deg)
-            x0 = cx + math.cos(rad) * inner_r
-            y0 = cy - math.sin(rad) * inner_r
-            x1 = cx + math.cos(rad) * outer_r
-            y1 = cy - math.sin(rad) * outer_r
-            gc.StrokeLine(x0, y0, x1, y1)
-
-        for i, item in enumerate(items):
-            mid_deg = start_offset + (i + 0.5) * sector_size
-            rad = math.radians(mid_deg)
-
-            tx = cx + math.cos(rad) * text_r
-            ty = cy - math.sin(rad) * text_r
-
-            label = item["label"]
-
-            if i == self._radial_hover_index:
-                gc.SetFont(font, wx.Colour(255, 248, 220))
-            else:
-                gc.SetFont(font, wx.Colour(245, 245, 245))
-
-            tw, th = gc.GetTextExtent(label)
-            gc.DrawText(label, tx - tw / 2, ty - th / 2)
+    def _draw_radial_menu(self, gc):
+        draw_radial_menu(gc, self._radial_center, self._radial_items, self._radial_hover_index, self._radial_outer_radius, self._radial_inner_radius)
 
     def _update_radial_hover(self, pos: wx.Point):
         dx = pos.x - self._radial_center.x
@@ -1412,7 +1286,7 @@ class PDFView(wx.ScrolledWindow):
         self._radial_items = self._build_radial_items()
 
         self._radial_timer.Stop()
-        self._radial_timer.Start(self._radial_hold_ms, wx.TIMER_ONE_SHOT)
+        self._radial_timer.Start(RADIAL_HOLD_MS[self.main_frame.nav_circle["speed"]], wx.TIMER_ONE_SHOT)
 
         if not self.HasCapture():
             self.CaptureMouse()
@@ -1441,9 +1315,7 @@ class PDFView(wx.ScrolledWindow):
         self.Refresh(False)
 
         if was_visible and 0 <= trigger_index < len(self._radial_items):
-            action = self._radial_items[trigger_index].get("action")
-            if callable(action):
-                action()
+            wx.CallAfter(dispatch_radial_action, self.main_frame, self._radial_items[trigger_index]["key"])
 
     def on_mouse_leave(self, evt):
         if (self.ruler_settings["mode"] != self.RULER_OFF
